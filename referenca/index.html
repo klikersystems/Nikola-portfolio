@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikola Mirković, početna</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif&family=Hedvig+Letters+Sans&display=swap">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+h1,h2,h3,.s{font-family:'Hedvig Letters Serif',Georgia,serif;font-weight:400}
+h2{margin:0;font-size:clamp(36px,5vw,72px);line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+::selection{background:#fff;color:#000}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px;box-sizing:border-box;font-size:19px;border:1px solid #fff;transition:background-color .25s,color .25s}
+.cta:hover{text-decoration:none;background:#000;color:#fff}.ghost:hover{background:#fff;color:#000}
+.ring{display:block;width:26px;height:26px;border:1px solid #7a7a7a;border-radius:50%;box-sizing:border-box}
+.bar{transform:translateY(-110%);visibility:hidden;transition:transform .35s,visibility .35s}.bar.on{transform:none;visibility:visible}
+.type:hover{border-color:#fff!important}.type img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.type:hover img{transform:scale(1.04)}
+dl{margin:0}dt{color:#a8a8a8;font-size:16px}dd{margin:2px 0 0}
+[data-row=d]{transition:opacity .35s}[data-row=d].wait{opacity:.42}.nm{transition:color .3s}.wait .nm{color:#767676}
+.hot{background:#fff}.wait .hot{background:none}
+.tile{background:linear-gradient(#000,#000) no-repeat 0 0/100% 100% #e4e4e4;color:#fff;transition:background-size .45s cubic-bezier(.2,.7,.2,1),color .25s}.wait .tile{background-size:0 100%;color:#555}
+@keyframes up{from{transform:translateY(120%)}to{transform:none}}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.mo{display:none!important}
+@media (max-width:760px){
+.mid,.navl,.dk{display:none!important}.mo{display:flex!important}
+section{padding-top:60px!important;padding-bottom:60px!important}section.flush,section#put,section#merim,section.end,section.wh{padding-top:0!important;padding-bottom:0!important}
+.in{padding-top:64px!important}.wh .in{padding-bottom:64px!important}
+h2{font-size:37px!important}h2.sm{font-size:20px!important}
+.hero{height:clamp(660px,100svh,820px)!important}.hero>img{height:min(56%,440px)!important;object-position:98% 0!important}.veil{background:linear-gradient(to bottom,transparent 26%,#000 55%)}
+.hero h1{font-size:clamp(44px,13.4vw,60px)!important}.hero p{font-size:18px!important;margin-top:18px!important}.hin{padding:14px 24px 26px!important}.hero .btns{margin-top:24px!important}.hero .follow{margin-top:22px!important}
+.btns{gap:10px!important}.btns .cta,.wide{width:100%}.cta{min-height:56px;padding:0 18px;font-size:18px}
+.kl{width:24px!important;height:24px!important;margin:-12px 0 0 -12px!important}
+.stair{margin-left:0!important}.weeks{grid-column:1/-1!important}
+.car{display:flex!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 6px;scroll-padding:24px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}.car>*{flex:0 0 80%!important;width:80%!important;scroll-snap-align:start}.car.low>*{flex-basis:66%!important;width:66%!important}
+.logos{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.logos>*{height:56px!important}
+.facts{gap:22px!important;padding:30px 0 20px!important}.facts .s{font-size:36px!important}
+.type{display:grid!important;grid-template-columns:112px minmax(0,1fr);column-gap:16px;padding:0 16px 0 0!important;align-items:center}.type img{grid-row:1/4;height:100%;min-height:158px;aspect-ratio:auto!important}.type span{padding-left:0!important;padding-right:0!important}.type .s{font-size:23px!important;padding-top:16px!important}.type .tx{padding-top:7px!important;font-size:16px!important}.type .ex{padding:7px 0 16px!important;margin:0!important;font-size:15px!important}
+.shot{aspect-ratio:4/3!important;object-fit:cover}.shot2{aspect-ratio:2/1!important;object-fit:cover}.last{width:9.800%!important}
+.sq{aspect-ratio:1!important}.rail{display:none!important}.paths{gap:56px!important}.first{order:-1}
+.gate{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:14px 16px!important;align-items:start!important}.gate svg{grid-column:1/-1;grid-row:2;max-width:none!important;width:100%}.gate .num{grid-column:2;grid-row:1;text-align:right;max-width:128px}
+.verd{min-height:0!important}.ask>span{flex:0 0 100%}.ask>button{flex:1 1 0;padding:0 8px!important}.wh [data-row]{row-gap:32px!important}.hero>img{top:22px!important}.barin{padding-top:6px!important;padding-bottom:6px!important;gap:12px!important}.barin nav{gap:14px!important}.foot{line-height:44px}.pop{left:12px!important;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))!important;max-width:none!important;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (min-width:761px) and (max-width:1040px){.veil{background:linear-gradient(to right,rgba(0,0,0,.88) 28%,transparent 78%)}.hero>img{object-position:92% 50%!important}.facts,.car{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 22px!important}.facts .s{font-size:33px!important;white-space:nowrap}.car.low{grid-template-columns:repeat(4,minmax(0,1fr))!important}.logos{grid-template-columns:repeat(6,minmax(0,1fr))!important}.gate{flex-wrap:nowrap!important;gap:24px!important}.gate>:first-child{flex:1 1 250px!important}.gate svg{flex:1 1 220px!important}.gate .num{flex:0 0 130px!important}.sq{margin:0 auto}}
+.vr{aspect-ratio:4/5!important}
+article{scroll-margin-top:96px}
+.vid::before{content:'';width:clamp(72px,11vw,132px);aspect-ratio:1;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M39 29v42l35-21z' fill='%23fff' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%,url(../slike/kliker.webp) center/cover;box-shadow:0 0 0 1px #fff,0 0 70px rgba(255,255,255,.28)}
+@media (max-width:760px){.okvir{margin:30px -24px 0!important}.vid{font-size:16px!important;gap:12px!important}.vsl .btns{margin-top:28px!important}}
+.lock #put~section,.lock #put~footer,.lock .way{display:none!important}.lock .verd{min-height:0!important}
+@keyframes otvori{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}.way{animation:otvori .9s cubic-bezier(.2,.7,.2,1)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px}.faq summary::after{content:'+';flex:none;width:26px;text-align:center;font-size:32px;line-height:1}.faq details[open] summary::after{content:'–'}
+@media (max-width:760px){.type img{grid-row:1/5!important}.type .pick{margin:0 0 16px!important}}
+.bar a{white-space:nowrap}
+</style>
+</head>
+<body>
+<template id="sablon"><div ref="{{ rootRef }}" id="vrh" class="{{ lockCls }}" style="position: relative; isolation: isolate; overflow: hidden; background: #000; color: #fff; font-family: 'Hedvig Letters Sans', 'Helvetica Neue', sans-serif; font-size: 18px; line-height: 1.5">
+
+<div ref="{{ barRef }}" class="bar" style="position: fixed; left: 0; right: 0; top: 0; z-index: 6; background: #000; border-bottom: 1px solid #333">
+<div class="barin" style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 10px clamp(24px, 5vw, 72px); display: flex; align-items: center; justify-content: space-between; gap: 28px; line-height: 44px">
+<a href="#vrh" class="s" style="font-size: 21px">Nikola Mirković</a>
+<nav aria-label="Brza navigacija" style="display: flex; align-items: center; gap: 28px"><a class="navl" href="#rezultati">Rezultati</a><a class="navl" href="#put">Gde si ti</a><a class="navl" href="#kako">Kako radim</a><a class="cta" href="#prijava" style="min-height: 46px; padding: 0 20px; font-size: 17px; background-color: #fff; color: #000">Prijavi se</a><button type="button" class="mo" aria-label="Otvori meni" aria-expanded="{{ menu }}" onClick="{{ openMenu }}" style="width: 48px; height: 48px; margin-right: -12px; padding: 0; align-items: center; justify-content: center; background: none; border: 0; color: #fff; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button></nav>
+</div>
+</div>
+<sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Meni" style="position: fixed; inset: 0; z-index: 9; background: #000; overflow-y: auto; box-sizing: border-box; padding: 14px 24px 32px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="s" style="font-size: 23px">Nikola Mirković</span><button type="button" aria-label="Zatvori meni" onClick="{{ closeMenu }}" style="width: 48px; height: 48px; margin-right: -12px; padding: 0; display: flex; align-items: center; justify-content: center; background: none; border: 0; color: #fff; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div>
+<nav aria-label="Meni" class="s" style="display: flex; flex-direction: column; margin-top: 36px; font-size: 35px; line-height: 1.2"><a href="#rezultati" onClick="{{ closeMenu }}" style="padding: 13px 0; border-top: 1px solid #333">Rezultati</a><a href="#put" onClick="{{ closeMenu }}" style="padding: 13px 0; border-top: 1px solid #333">Gde si ti</a><a href="#kako" onClick="{{ closeMenu }}" style="padding: 13px 0; border-top: 1px solid #333">Kako radim</a><a href="#ja" onClick="{{ closeMenu }}" style="padding: 13px 0; border-top: 1px solid #333">Ko sam ja</a><a href="#pismo" onClick="{{ closeMenu }}" style="padding: 13px 0; border-top: 1px solid #333; border-bottom: 1px solid #333">Pismo utorkom</a></nav>
+<a class="cta wide" href="#prijava" onClick="{{ closeMenu }}" style="margin-top: 32px; background-color: #fff; color: #000">Prijavi se za saradnju</a>
+</div>
+</sc-if>
+
+<section class="flush hero" style="position: relative; height: clamp(640px, 100vh, 840px)">
+<img src="../slike/prvi-ekran-kugla-planina.webp" alt="Gravura: čovek na steni gleda u ogroman stakleni kliker koji lebdi iznad planina" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% 50%">
+<div class="veil" style="position: absolute; inset: 0"></div>
+<div class="hin" style="position: relative; max-width: 1376px; height: 100%; margin: 0 auto; padding: 28px clamp(24px, 5vw, 72px) 56px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 40px; line-height: 44px">
+<a href="#vrh" class="s" style="font-size: 23px">Nikola Mirković</a>
+<button type="button" class="mo" aria-label="Otvori meni" aria-expanded="{{ menu }}" onClick="{{ openMenu }}" style="width: 48px; height: 48px; margin-right: -12px; padding: 0; align-items: center; justify-content: center; background: none; border: 0; color: #fff; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button>
+<nav class="dk" aria-label="Glavna navigacija" style="display: flex; flex-wrap: wrap; gap: 0 28px">
+<a href="#rezultati">Rezultati</a>
+<a href="#put">Gde si ti</a>
+<a href="#kako">Kako radim</a>
+<a href="#ja">Ko sam ja</a>
+<a href="#prijava">Prijavi se</a>
+</nav>
+</header>
+<div>
+<h1 style="margin: 0; font-size: clamp(50px, 8vw, 116px); line-height: .98; letter-spacing: -.035em">Imaš pratioce,<br>a para nema?</h1>
+<p style="margin: 28px 0 0; max-width: 500px; font-size: 21px; line-height: 1.45; color: #dcdcdc">Trenerima, koučevima, edukatorima i stručnjacima pravim put od objave do kupovine. Novi pratioci ti ne trebaju. Treba ti nešto što ovi mogu da kupe.</p>
+<div class="btns" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
+<a class="cta" href="#prijava" style="background-color: #fff; color: #000">Prijavi se za saradnju</a>
+<a class="cta ghost" href="#sam" style="background-color: #000; color: #fff">Hoću da krenem sam</a>
+</div>
+<div class="follow" style="display: flex; align-items: center; gap: 18px; margin-top: 40px; color: #b0b0b0"><span class="ring" data-pt="self"></span><span>Prati kliker.</span></div>
+</div>
+</div>
+</section>
+
+<section id="video" class="vsl" style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 110px clamp(24px, 5vw, 72px) 120px; text-align: center">
+<span data-pt="l" style="display: block; height: 1px"></span>
+<h2>Kako pratilac postane kupac</h2>
+<p style="margin: 20px auto 0; max-width: 32em; color: #c8c8c8; font-size: 20px">Ceo mehanizam u jednom videu, od objave do uplate. Pogledaj ga pre nego što izabereš svoj put.</p>
+<div class="okvir" style="position: relative; max-width: 1120px; margin: 44px auto 0; aspect-ratio: 1900 / 1215">
+<img src="../slike/okvir-video.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<div style="position: absolute; left: 11.4%; right: 11.4%; top: 16.1%; bottom: 16.1%">
+<div data-picture-slot class="vid" style="position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; background: #0c0c0c; color: #d0d0d0; font-size: 18px">Video stiže uskoro</div>
+</div>
+</div>
+<div class="btns" style="display: flex; flex-wrap: wrap; justify-content: center; margin-top: 40px"><a class="cta" href="#put" style="background-color: #fff; color: #000">Pronađi svoj put</a></div>
+</section>
+
+<section class="flush" aria-label="Rezultati ukratko" style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(24px, 5vw, 72px)">
+<span data-pt="l" style="display: block"></span>
+<div class="facts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 56px; padding: 40px 0 28px; border-top: 1px solid #4a4a4a">
+<a href="#rezultati"><span class="s" style="display: block; font-size: 42px; line-height: 1.1; letter-spacing: -.02em">20.000 €</span><span style="display: block; margin-top: 8px; color: #c4c4c4">za 45 dana, Danica, health coach</span></a>
+<a href="#rezultati"><span class="s" style="display: block; font-size: 42px; line-height: 1.1; letter-spacing: -.02em">oko 10.000 €</span><span style="display: block; margin-top: 8px; color: #c4c4c4">za manje od mesec dana, Ivana, putovanja</span></a>
+<a href="#rezultati"><span class="s" style="display: block; font-size: 42px; line-height: 1.1; letter-spacing: -.02em">250+ kurseva</span><span style="display: block; margin-top: 8px; color: #c4c4c4">prodala Jelena, vokalni trener</span></a>
+</div>
+<p style="margin: 0; color: #a8a8a8; font-size: 16px">Rezultati pojedinačnih klijenata, nisu garancija. [potvrdi brojke]</p>
+<div style="margin-top: 64px">
+<p style="margin: 0 0 20px; color: #b4b4b4">Firme sa kojima sam radio</p>
+<div class="logos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
+<div data-picture-slot="contain" style="width: 100%; height: 72px; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Logo 1</div>
+<div data-picture-slot="contain" style="width: 100%; height: 72px; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Logo 2</div>
+<div data-picture-slot="contain" style="width: 100%; height: 72px; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Logo 3</div>
+<div data-picture-slot="contain" style="width: 100%; height: 72px; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Logo 4</div>
+<div data-picture-slot="contain" style="width: 100%; height: 72px; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Logo 5</div>
+<div data-picture-slot="contain" style="width: 100%; height: 72px; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Logo 6</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 130px clamp(24px, 5vw, 72px) 60px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 520px; min-width: 0">
+<span data-pt="l"></span>
+<h2 class="sm" style="font-size: 20px; font-family: 'Hedvig Letters Sans', sans-serif; letter-spacing: 0; line-height: 1.5; color: #b4b4b4">Možda ti je ovo poznato</h2>
+<div class="s" style="display: flex; flex-direction: column; gap: 26px; margin-top: 30px; font-size: clamp(27px, 3.1vw, 43px); line-height: 1.22; letter-spacing: -.018em">
+<p data-lit="1" style="margin: 0">Snimaš, montiraš, objavljuješ. I tako svaki dan.</p>
+<p data-lit="1" style="margin: 0">Ljudi ti pišu: „Svaka čast, baš mi je ovo trebalo.“</p>
+<p data-lit="1" style="margin: 0">Telefon ne prestaje da zvoni, a račun stoji.</p>
+<p data-lit="1" style="margin: 0">Onda neko sa pet puta manje pratilaca objavi da je rasprodao program.</p>
+<p data-lit="1" style="margin: 0">Ne zna više od tebe. Samo je svojim ljudima dao nešto da kupe.</p>
+</div>
+<span data-pt="l"></span>
+</div>
+<img src="../slike/covek-telefon.webp" class="sq" alt="Gravura: čovek u mračnoj sobi drži telefon iz kog klikeri odlaze u tamu" style="flex: 1 1 360px; min-width: 0; max-width: 520px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover">
+</section>
+
+<section style="max-width: 1376px; margin: 0 auto; padding: 130px clamp(24px, 5vw, 72px) 100px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<img src="../slike/daske-bunar.webp" class="sq" alt="Gravura: klikeri propadaju kroz rupe u daskama u bunar bez dna" style="flex: 1 1 380px; min-width: 0; max-width: 560px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover">
+<div style="flex: 1 1 460px; min-width: 0">
+<h2>Pažnju već imaš. Evo gde ti curi.</h2>
+<div style="display: flex; flex-direction: column; gap: 34px; margin-top: 56px">
+<div data-row="d" style="display: flex; gap: 26px"><span class="ring hot" data-pt="self" data-g="curi" style="flex: none; margin-top: 4px"></span><div><h3 style="margin: 0; font-size: 28px; line-height: 1.2">Prodaješ samo u porukama</h3><p style="margin: 8px 0 0; color: #b4b4b4">Svaki kupac traži tvoje vreme, a dan ima 24 sata.</p></div></div>
+<div data-row="d" style="display: flex; gap: 26px"><span class="ring hot" data-pt="self" data-g="curi" style="flex: none; margin-top: 4px"></span><div><h3 style="margin: 0; font-size: 28px; line-height: 1.2">Imaš kurs koji niko ne kupuje</h3><p style="margin: 8px 0 0; color: #b4b4b4">Napravio si ga pre nego što si proverio da li ga neko traži.</p></div></div>
+<div data-row="d" style="display: flex; gap: 26px"><span class="ring hot" data-pt="self" data-g="curi" style="flex: none; margin-top: 4px"></span><div><h3 style="margin: 0; font-size: 28px; line-height: 1.2">Posle prve kupovine nema ničega</h3><p style="margin: 8px 0 0; color: #b4b4b4">Čovek ti veruje, platio je i hteo bi još, a ti nemaš šta da mu ponudiš.</p></div></div>
+<div data-row="d" style="display: flex; gap: 26px"><span class="ring hot" data-pt="self" data-g="curi" style="flex: none; margin-top: 4px"></span><div><h3 style="margin: 0; font-size: 28px; line-height: 1.2">Kad ti staneš, staje i prodaja</h3><p style="margin: 8px 0 0; color: #b4b4b4">Nedelju dana bez objave znači nedelju dana bez para.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="rezultati" style="max-width: 1376px; margin: 0 auto; padding: 60px clamp(24px, 5vw, 72px) 100px; box-sizing: border-box">
+<span data-pt="l"></span>
+<h2 style="margin-bottom: 56px">Nisu počeli od miliona</h2>
+<article style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 72px; padding: 36px 0; border-top: 1px solid #333">
+<div style="flex: 1 1 420px; min-width: 0"><p style="margin: 0; color: #b4b4b4">Jelena Krstić, vokalni trener. Imala je proizvod, nije imala prodaju.</p><h3 style="margin: 14px 0 0; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; letter-spacing: -.02em">Od oko 1.000 do preko 200.000 pratilaca <span style="color: #a0a0a0">[potvrdi]</span></h3><p style="margin: 16px 0 0; max-width: 30em; color: #c4c4c4">Kurs je bio gotov, ali ga niko nije kupovao. Posle toga je prodala više od 250 kurseva i rasprodala tri radionice.</p></div>
+<img src="../slike/mikrofon.webp" alt="Gravura: mikrofon iz kog se šire krugovi zvuka" style="flex: 0 1 470px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+</article>
+<article style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 72px; padding: 36px 0; border-top: 1px solid #333">
+<div style="flex: 1 1 420px; min-width: 0"><p style="margin: 0; color: #b4b4b4">Ivana Živojinović, Travel Akademija. Imala je publiku, nije imala proizvod.</p><h3 style="margin: 14px 0 0; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; letter-spacing: -.02em">Oko 10.000 € za manje od mesec dana <span style="color: #a0a0a0">[potvrdi]</span></h3><p style="margin: 16px 0 0; max-width: 30em; color: #c4c4c4">Osam godina iskustva, oko 20.000 pratilaca i samo ideja. Prodaja je išla preko prijava, bez ijedne reklame.</p></div>
+<img src="../slike/kofer.webp" alt="Gravura: stari kofer na planinskom putu iz kog izlazi zvezdano nebo" style="flex: 0 1 470px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 70%">
+</article>
+<article style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 72px; padding: 36px 0; border-top: 1px solid #333; border-bottom: 1px solid #333">
+<div style="flex: 1 1 420px; min-width: 0"><p style="margin: 0; color: #b4b4b4">Danica Gomilanović, health coach. Prodavala je, ali je sve išlo preko nje.</p><h3 style="margin: 14px 0 0; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; letter-spacing: -.02em">20.000 € za 45 dana <span style="color: #a0a0a0">[potvrdi]</span></h3><p style="margin: 16px 0 0; max-width: 30em; color: #c4c4c4">Pre toga je kroz poruke prodavala za 2.000 do 3.000 € mesečno. Dodao sam stranicu i upitnik koji propušta prave ljude.</p></div>
+<img src="../slike/sake-biljka.webp" alt="Gravura: dve šake drže mladu biljku koja svetli" style="flex: 0 1 470px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+</article>
+<p style="margin: 24px 0 0; color: #a8a8a8; font-size: 16px">Ovo su rezultati pojedinačnih klijenata i nisu garancija da će tvoj biti isti.</p>
+<span data-pt="l"></span>
+</section>
+
+<section id="izjave" style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 40px clamp(24px, 5vw, 72px) 100px">
+<span data-pt="l"></span>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 72px; margin-bottom: 48px">
+<h2>Neka ti oni kažu</h2>
+<p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; color: #c4c4c4"><span role="img" aria-label="Ocena se dodaje kasnije" style="display: inline-flex; gap: 4px; color: #fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg></span><span>[ocena] od 5, na osnovu [broj] ocena</span></p>
+</div>
+<div class="car" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 28px">
+<figure style="margin: 0; min-width: 0">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Video: Jelena</div>
+<figcaption style="margin-top: 18px"><span role="img" aria-label="Ocena se dodaje kasnije" style="display: inline-flex; gap: 4px; color: #fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg></span><span class="s" style="display: block; margin-top: 12px; font-size: 25px; line-height: 1.3">[Jedna rečenica iz videa]</span><span style="display: block; margin-top: 10px; color: #b4b4b4">Jelena Krstić, vokalni trener</span></figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Video: Ivana</div>
+<figcaption style="margin-top: 18px"><span role="img" aria-label="Ocena se dodaje kasnije" style="display: inline-flex; gap: 4px; color: #fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg></span><span class="s" style="display: block; margin-top: 12px; font-size: 25px; line-height: 1.3">[Jedna rečenica iz videa]</span><span style="display: block; margin-top: 10px; color: #b4b4b4">Ivana Živojinović, Travel Akademija</span></figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Video: Danica</div>
+<figcaption style="margin-top: 18px"><span role="img" aria-label="Ocena se dodaje kasnije" style="display: inline-flex; gap: 4px; color: #fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1 6.4 20.200l1.2-6.200L3 9.600l6.300-.8z"></path></svg></span><span class="s" style="display: block; margin-top: 12px; font-size: 25px; line-height: 1.3">[Jedna rečenica iz videa]</span><span style="display: block; margin-top: 10px; color: #b4b4b4">Danica Gomilanović, health coach</span></figcaption>
+</figure>
+</div>
+<h3 style="margin: clamp(56px, 6vw, 88px) 0 28px; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; letter-spacing: -.02em">Poruke koje dobijam posle</h3>
+<div class="car low" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Poruka 1</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Poruka 2</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Poruka 3</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px">Poruka 4</div>
+</div>
+<span data-pt="l" style="display: block; margin-top: 40px"></span>
+</section>
+
+<section id="put">
+<div class="in" style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 90px clamp(24px, 5vw, 72px) 40px">
+<span data-pt="l"></span>
+<h2>Gde si ti sada?</h2>
+<p style="margin: 20px 0 44px; max-width: 34em; color: #b4b4b4; font-size: 20px">Skoro svako ko mi se javi stoji na jednom od ova četiri mesta. Izaberi karticu koja zvuči kao ti i tvoj put se otvara ispod.</p>
+<div role="group" aria-label="Izaberi gde si sada" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<button type="button" class="type" aria-pressed="{{ t1.on }}" onClick="{{ t1.pick }}" style="display: flex; flex-direction: column; text-align: left; padding: 0; background: #000; color: #fff; border: 1px solid {{ t1.line }}; opacity: {{ t1.dim }}; cursor: pointer; transition: opacity .4s, border-color .3s; overflow: hidden">
+<img src="../slike/kartica-1-fioka.webp" alt="Gravura: zatvorena fioka u kojoj svetli kliker" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<span class="s" style="display: block; padding: 20px 22px 0; font-size: 27px; line-height: 1.18; letter-spacing: -.01em; text-wrap: balance">Imaš znanje, a nemaš publiku</span>
+<span class="tx" style="display: block; padding: 12px 22px 0; color: #c8c8c8; font-size: 17px">Radiš uživo ili jedan na jedan. Znaš posao, ali te na mrežama još niko ne traži.</span>
+<span class="ex" style="display: block; margin-top: auto; padding: 18px 22px 0; color: #a8a8a8; font-size: 16px">Tek krećeš</span>
+<span class="pick" style="display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 18px 22px 22px; box-sizing: border-box; border: 1px solid #fff; background: {{ t1.bg }}; color: {{ t1.ink }}">{{ t1.word }}</span>
+</button>
+<button type="button" class="type" aria-pressed="{{ t2.on }}" onClick="{{ t2.pick }}" style="display: flex; flex-direction: column; text-align: left; padding: 0; background: #000; color: #fff; border: 1px solid {{ t2.line }}; opacity: {{ t2.dim }}; cursor: pointer; transition: opacity .4s, border-color .3s; overflow: hidden">
+<img src="../slike/kartica-2-postolje.webp" alt="Gravura: gomila ljudi stoji oko praznog postolja" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<span class="s" style="display: block; padding: 20px 22px 0; font-size: 27px; line-height: 1.18; letter-spacing: -.01em; text-wrap: balance">Imaš publiku, a nemaš proizvod</span>
+<span class="tx" style="display: block; padding: 12px 22px 0; color: #c8c8c8; font-size: 17px">Ljudi ti pišu i traže savet. Kad pitaju šta mogu da kupe, nemaš odgovor.</span>
+<span class="ex" style="display: block; margin-top: auto; padding: 18px 22px 0; color: #a8a8a8; font-size: 16px">Ovako je počela Ivana</span>
+<span class="pick" style="display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 18px 22px 22px; box-sizing: border-box; border: 1px solid #fff; background: {{ t2.bg }}; color: {{ t2.ink }}">{{ t2.word }}</span>
+</button>
+<button type="button" class="type" aria-pressed="{{ t3.on }}" onClick="{{ t3.pick }}" style="display: flex; flex-direction: column; text-align: left; padding: 0; background: #000; color: #fff; border: 1px solid {{ t3.line }}; opacity: {{ t3.dim }}; cursor: pointer; transition: opacity .4s, border-color .3s; overflow: hidden">
+<img src="../slike/kartica-3-izlog.webp" alt="Gravura: osvetljen izlog sa klikerom u praznoj ulici" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<span class="s" style="display: block; padding: 20px 22px 0; font-size: 27px; line-height: 1.18; letter-spacing: -.01em; text-wrap: balance">Imaš proizvod, a nemaš prodaju</span>
+<span class="tx" style="display: block; padding: 12px 22px 0; color: #c8c8c8; font-size: 17px">Kurs ili program stoji gotov. Objaviš ga, kupi ga par ljudi i onda tišina.</span>
+<span class="ex" style="display: block; margin-top: auto; padding: 18px 22px 0; color: #a8a8a8; font-size: 16px">Ovako je počela Jelena</span>
+<span class="pick" style="display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 18px 22px 22px; box-sizing: border-box; border: 1px solid #fff; background: {{ t3.bg }}; color: {{ t3.ink }}">{{ t3.word }}</span>
+</button>
+<button type="button" class="type" aria-pressed="{{ t4.on }}" onClick="{{ t4.pick }}" style="display: flex; flex-direction: column; text-align: left; padding: 0; background: #000; color: #fff; border: 1px solid {{ t4.line }}; opacity: {{ t4.dim }}; cursor: pointer; transition: opacity .4s, border-color .3s; overflow: hidden">
+<img src="../slike/kartica-4-ruka.webp" alt="Gravura: ruka drži klikere na koncima" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<span class="s" style="display: block; padding: 20px 22px 0; font-size: 27px; line-height: 1.18; letter-spacing: -.01em; text-wrap: balance">Prodaješ, ali sve ide preko tebe</span>
+<span class="tx" style="display: block; padding: 12px 22px 0; color: #c8c8c8; font-size: 17px">Poruke, pozivi, časovi. Kalendar je pun i više od toga ne možeš sam.</span>
+<span class="ex" style="display: block; margin-top: auto; padding: 18px 22px 0; color: #a8a8a8; font-size: 16px">Ovako je počela Danica</span>
+<span class="pick" style="display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 18px 22px 22px; box-sizing: border-box; border: 1px solid #fff; background: {{ t4.bg }}; color: {{ t4.ink }}">{{ t4.word }}</span>
+</button>
+</div>
+<div class="verd" style="min-height: 190px; padding-top: 40px">
+<sc-if value="{{ askSize }}" hint-placeholder-val="{{ false }}">
+<div role="group" class="ask" aria-label="Koliko te ljudi prati" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: 28px"><span style="color: #c8c8c8">Koliko te ljudi prati?</span>
+<sc-for list="{{ sizes }}" as="o" hint-placeholder-count="2"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 52px; padding: 0 20px; border: 1px solid {{ o.line }}; background: {{ o.bg }}; color: {{ o.ink }}; cursor: pointer">{{ o.name }}</button></sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 40px">
+<p class="s" aria-live="polite" style="margin: 0; max-width: 25em; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.3">{{ verdict }}</p>
+<sc-if value="{{ lock }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ skip }}" style="min-height: 44px; padding: 0; background: none; border: 0; color: #c8c8c8; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Nisam siguran, pokaži mi oba puta</button></sc-if>
+</div>
+<sc-if value="{{ chosen }}" hint-placeholder-val="{{ false }}"><a class="cta mo wide" href="{{ goto }}" style="margin-top: 22px; background-color: #fff; color: #000">Pokaži mi moj put</a></sc-if>
+</div>
+<span data-pt="l" style="display: block"></span>
+</div>
+<div class="way" style="position: relative">
+<img src="../slike/raskrsnica-suma.webp" class="shot" alt="Gravura: šumska staza se račva, levo uska staza, desno kameni most, a na račvanju svetli kliker" style="display: block; width: 100%; height: auto; aspect-ratio: 2200 / 943">
+<span data-pt="self" data-hole="0.044" style="position: absolute; left: 50%; top: 80%"></span>
+</div>
+<div class="way" style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 24px clamp(24px, 5vw, 72px) 100px">
+<span class="mo" data-pt="l" style="height: 1px"></span>
+<div class="paths" style="position: relative; display: flex; flex-wrap: wrap; gap: 64px 96px">
+<span class="mid" data-pt="self" data-side="n" style="position: absolute; left: 50%; top: 30px"></span>
+<span class="mid" data-pt="self" data-side="n" style="position: absolute; left: 50%; bottom: 0"></span>
+<article id="sam" style="flex: 1 1 420px; min-width: 0; display: flex; gap: 26px; opacity: {{ dimA }}; transition: opacity .5s">
+<div class="rail" style="flex: none; width: 26px; display: flex; flex-direction: column; justify-content: space-between"><span class="ring" data-pt="self" data-side="a" style="margin-top: 12px"></span><span class="ring" data-pt="self" data-side="a"></span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: clamp(34px, 3.6vw, 50px); line-height: 1.1; letter-spacing: -.02em">Krećeš sam</h3>
+<p style="margin: 18px 0 0; font-size: 20px">Trening <strong style="font-weight: 400; border-bottom: 1px solid #fff">Prva ponuda za 7 dana</strong>. Od znanja koje već imaš složiš jednu ponudu i pokažeš je pravim ljudima.</p>
+<dl style="margin-top: 24px"><div style="padding: 12px 0; border-top: 1px solid #333"><dt>Za koga je</dt><dd>Imaš znanje bez publike, ili publiku do 20.000 ljudi bez proizvoda</dd></div><div style="padding: 12px 0; border-top: 1px solid #333"><dt>Koliko traje</dt><dd>7 dana</dd></div><div style="padding: 12px 0; border-top: 1px solid #333"><dt>Ko radi</dt><dd>Ti, uz moj trening i gotove primere</dd></div><div style="padding: 12px 0; border-top: 1px solid #333"><dt>Šta imaš na kraju</dt><dd>Jednu jasnu ponudu i prve razgovore sa kupcima</dd></div></dl>
+<div style="margin-top: auto; padding-top: 28px">
+<sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+<div role="timer" aria-label="Do kraja ove cene" style="padding-bottom: 28px"><span style="display: block; margin-bottom: 12px; color: #c8c8c8">Ova cena važi još</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #4a4a4a; border: 1px solid #4a4a4a">
+<sc-for list="{{ clock }}" as="c" hint-placeholder-count="3"><span style="display: block; padding: 18px 8px 14px; background: #000; text-align: center"><span class="s" style="display: block; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums">{{ c.n }}</span><span style="display: block; margin-top: 8px; color: #b4b4b4; font-size: 16px">{{ c.t }}</span></span></sc-for>
+</div>
+</div>
+</sc-if>
+<div style="padding: 28px 26px 24px; background: {{ cBg }}; color: {{ cInk }}; transition: background-color .5s"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px"><sc-if value="{{ open }}" hint-placeholder-val="{{ true }}"><s aria-label="Redovna cena 467 dolara" style="color: {{ cSub }}; font-size: 26px">467 $</s><span style="color: {{ cSub }}; font-size: 16px">[potvrdi]</span></sc-if><span class="s" style="order: -1; font-size: 80px; line-height: 1; letter-spacing: -.03em">{{ price }}</span></span><a class="cta" href="#pismo" style="width: 100%; margin-top: 22px; background-color: {{ cInk }}; color: {{ cBg }}">Javi mi kad trening krene</a>
+<p style="margin: 14px 0 0; color: {{ cSub }}; font-size: 16px">Ako ti ne leži, vraćam ti novac u roku od 7 dana.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px">
+<div data-picture-slot="contain" style="width: 100%; height: 56px; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px; font-size: 15px">Bedž 1</div>
+<div data-picture-slot="contain" style="width: 100%; height: 56px; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px; font-size: 15px">Bedž 2</div>
+<div data-picture-slot="contain" style="width: 100%; height: 56px; display: flex; align-items: center; justify-content: center; text-align: center; background: #161616; color: #b4b4b4; font-size: 16px; font-size: 15px">Bedž 3</div>
+</div>
+</div>
+</div>
+</article>
+<article id="prijava" class="{{ firstB }}" style="flex: 1 1 420px; min-width: 0; display: flex; gap: 26px; opacity: {{ dimB }}; transition: opacity .5s">
+<div class="rail" style="flex: none; width: 26px; display: flex; flex-direction: column; justify-content: space-between"><span class="ring" data-pt="self" data-side="b" style="margin-top: 12px"></span><span class="ring" data-pt="self" data-side="b"></span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: clamp(34px, 3.6vw, 50px); line-height: 1.1; letter-spacing: -.02em">Radimo zajedno</h3>
+<p style="margin: 18px 0 0; font-size: 20px">Gradim ti ceo put do kupovine. Ti daješ znanje i snimaš, ostalo je na meni.</p>
+<dl style="margin-top: 24px"><div style="padding: 12px 0; border-top: 1px solid #333"><dt>Za koga je</dt><dd>Publika preko 20.000, proizvod koji stoji, ili prodaja koja ide samo preko tebe</dd></div><div style="padding: 12px 0; border-top: 1px solid #333"><dt>Koliko traje</dt><dd>12 nedelja, najviše četiri kreatora u isto vreme</dd></div><div style="padding: 12px 0; border-top: 1px solid #333"><dt>Ko radi</dt><dd>Ja, uz tvoje znanje i tvoje lice pred kamerom</dd></div><div style="padding: 12px 0; border-top: 1px solid #333"><dt>Šta imaš na kraju</dt><dd>Ponudu, proizvod, stranicu, mejlove i prvo lansiranje</dd></div></dl>
+<div style="padding-top: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 0 26px; border-top: 1px solid #333"><span aria-hidden="true" style="display: flex; gap: 10px"><sc-for list="{{ seats }}" as="m" hint-placeholder-count="4"><img src="../slike/kliker.webp" alt="" style="width: 34px; height: 34px; filter: brightness(1.8); opacity: {{ m.o }}"></sc-for></span><span>Slobodno {{ freeSeats }} od 4 mesta <span style="color: #a8a8a8">[podesi broj]</span></span></div>
+<a class="cta wide" href="#prijava" style="background-color: #fff; color: #000">Prijavi se za saradnju</a></div>
+<p style="margin: 14px 0 0; color: #a8a8a8; font-size: 16px">Prijaviš se, ja pogledam tvoj profil, pa ti pisano šaljem predlog i cenu. Bez obaveznog poziva.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="kako" style="max-width: 1376px; margin: 0 auto; padding: 90px clamp(24px, 5vw, 72px) 110px; box-sizing: border-box">
+<span data-pt="l" style="display: block"></span>
+<h2 style="max-width: 13em">Jedan kupac, pet stepenika</h2>
+<p style="margin: 22px 0 28px; max-width: 34em; color: #b4b4b4; font-size: 20px">Prvi proizvod nije kraj, nego početak. Svaki sledeći stepenik čeka onoga ko je prethodni već prošao.</p>
+<span data-pt="l" style="display: block; margin-bottom: 28px"></span>
+<sc-for list="{{ steps }}" as="t" hint-placeholder-count="5">
+<div class="stair" data-row="d" style="margin-left: {{ t.off }}; display: flex; gap: 26px; padding: 22px 0; border-top: 1px solid #4a4a4a">
+<span class="ring hot" data-pt="self" data-g="step" style="flex: none; margin-top: 5px"></span>
+<div style="display: flex; flex-wrap: wrap; flex: 1; gap: 4px 32px"><h3 style="flex: 0 0 230px; margin: 0; font-size: 28px; line-height: 1.25">{{ t.name }}</h3><p style="flex: 1 1 260px; margin: 4px 0 0; color: #c4c4c4">{{ t.text }}</p></div>
+</div>
+</sc-for>
+</section>
+
+<section class="wh" style="background: #fff; color: #000">
+<div class="in" style="position: relative; max-width: 1376px; margin: 0 auto; padding: 100px clamp(24px, 5vw, 72px); box-sizing: border-box">
+<span data-pt="self" style="position: absolute; left: 70%; top: 60px"></span>
+<div style="margin-bottom: 52px"><h2>Dvanaest nedelja, šest faza</h2><p style="margin: 18px 0 0; max-width: 28em; color: #4a4a4a">Faze se preklapaju. Dok ti snimaš lekcije, ja već gradim stranice.</p></div>
+<span data-pt="self" data-g="faze" style="display: block; width: 0; margin: -30px 0 30px 70%"></span>
+<sc-for list="{{ phases }}" as="f" hint-placeholder-count="6">
+<div data-row="b" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; row-gap: 10px; padding: 19px 0; border-top: 1px solid #c8c8c8">
+<div class="weeks" style="grid-column: 1 / span 5; padding-right: 24px"><span class="s nm" style="display: block; font-size: 25px; line-height: 1.25">{{ f.name }}</span><span style="color: #4a4a4a; font-size: 16px">{{ f.text }}</span></div>
+<div class="weeks" style="grid-column: 6 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); height: 36px">
+<div class="tile" data-pt="self" data-top="1" data-g="faze" style="grid-column: {{ f.col }}; display: flex; align-items: center; justify-content: center; font-size: 15px; white-space: nowrap">{{ f.weeks }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="merim" style="position: relative">
+<div class="in" style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 120px clamp(24px, 5vw, 72px) 20px">
+<span data-pt="r"></span>
+<h2 style="max-width: 12em">Vidim svaki korak, od objave do uplate</h2>
+<p style="margin: 24px 0 0; max-width: 34em; color: #c8c8c8; font-size: 20px">Većina pogađa zašto prodaja ne ide. Ja merim. Brojim koliko ljudi stigne do svakog koraka, pa tačno znam gde odustaju i šta se popravlja prvo. Brat i ja za to pravimo i svoj softver.</p>
+</div>
+<img src="../slike/masina-merenje.webp" class="shot2" alt="Gravura: mašina od mesinga i stakla kroz koju prolaze klikeri, a čovek ih posmatra lupom" style="display: block; width: 100%; max-width: 1680px; height: auto; aspect-ratio: 2200 / 943; margin: 0 auto">
+<div style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 24px clamp(24px, 5vw, 72px) 40px">
+<sc-for list="{{ gates }}" as="g" hint-placeholder-count="5">
+<div class="gate" data-row="d" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; padding: 24px 0; border-top: 1px solid #4a4a4a">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; gap: 26px"><span class="ring hot" data-pt="self" data-g="meri" style="flex: none; margin-top: 5px"></span><div><h3 style="margin: 0; font-size: 28px; line-height: 1.25">{{ g.name }}</h3><p style="margin: 6px 0 0; color: #c4c4c4">{{ g.text }}</p></div></div>
+<svg viewBox="0 0 400 64" role="img" aria-label="{{ g.label }}" style="flex: 1 1 300px; min-width: 0; max-width: 460px; height: auto"><path d="{{ g.off }}" stroke="#3d3d3d" stroke-width="8" stroke-linecap="round" fill="none"></path><path d="{{ g.on }}" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none"></path></svg>
+<div class="num" style="flex: 0 0 190px"><span class="s" style="display: block; font-size: 46px; line-height: 1; letter-spacing: -.02em">{{ g.n }}</span><span style="display: block; margin-top: 6px; color: #c4c4c4; font-size: 16px">{{ g.note }}</span></div>
+</div>
+</sc-for>
+<p style="margin: 0; padding-top: 22px; border-top: 1px solid #4a4a4a; color: #a8a8a8; font-size: 16px">Primer na 100 ljudi, da vidiš kako čitam put. Ovo nisu podaci klijenta.</p>
+</div>
+</section>
+
+<section id="ja" style="max-width: 1376px; margin: 0 auto; padding: 110px clamp(24px, 5vw, 72px) 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px 72px">
+<span data-pt="r" style="flex-basis: 100%; height: 1px; margin: -40px 0 -48px"></span>
+<div style="flex: 1 1 460px; min-width: 0; padding-bottom: 90px">
+<h2>Jedno znanje, prodato na pet načina.</h2>
+<div style="margin-top: 32px; max-width: 32em; font-size: 20px; color: #d0d0d0">
+<p style="margin: 0">Ja sam Nikola. Počeo sam tako što sam vodio rast jednoj vokalnoj trenerici. Završio sam prodajući isto njeno znanje kao kurs, časove, mini kurseve, radionice i nagradne igre.</p>
+<p style="margin: 20px 0 0">Tada mi je kliknulo. Znanje je jedno, a posao je napraviti put do njega.</p>
+<p style="margin: 20px 0 0">Danas <a href="https://www.kliker.systems" style="border-bottom: 1px solid #8a8a8a">Kliker Systems</a> vodim sa bratom Jovanom. Ja smišljam ponudu i prodaju i s tobom pričam ja. On se brine da tehnika radi.</p>
+</div>
+</div>
+<img src="../slike/nikola-portret.webp" alt="Nikola Mirković, portret u stilu gravure" style="flex: 1 1 460px; min-width: 0; max-width: 640px; width: 100%; height: auto; align-self: flex-end; -webkit-mask-image: linear-gradient(to right, #000 78%, transparent); mask-image: linear-gradient(to right, #000 78%, transparent)">
+
+</section>
+
+<section style="max-width: 1376px; margin: 0 auto; padding: 100px clamp(24px, 5vw, 72px) 70px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2>Kome ne mogu da pomognem</h2>
+<ul class="s" style="margin: 36px 0 0; padding: 0; list-style: none; font-size: 25px; line-height: 1.35"><li style="padding: 16px 0; border-top: 1px solid #333">Ko traži garanciju zarade</li><li style="padding: 16px 0; border-top: 1px solid #333">Ko neće da stane pred kameru</li><li style="padding: 16px 0; border-top: 1px solid #333">Ko traži nekog da mu vodi mreže</li><li style="padding: 16px 0; border-top: 1px solid #333">Ko živi od sponzora i ne želi svoj proizvod</li></ul>
+</div>
+<img src="../slike/vrata-lanci.webp" class="sq vr" alt="Gravura: teška vrata zaključana lancima i katancem, a kliker stoji na stepeniku ispred" style="flex: 1 1 400px; min-width: 0; max-width: 560px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover">
+</section>
+
+<section id="pitanja" style="max-width: 1376px; margin: 0 auto; padding: 70px clamp(24px, 5vw, 72px) 120px; box-sizing: border-box">
+<div style="max-width: 900px; margin: 0 auto">
+<h2 style="text-align: center">Pitaju me često</h2>
+<div class="faq" style="margin-top: 48px; border-bottom: 1px solid #333">
+<details open="{{ true }}" style="border-top: 1px solid #333"><summary class="s" style="padding: 16px 0; font-size: 25px; line-height: 1.35">Nemam proizvod. Može li ipak?</summary><p style="margin: 0; padding: 0 0 20px; color: #c4c4c4">Može. Važno je da imaš znanje koje ljudi traže i publiku koja ti veruje. Proizvod pravim tek kad proverim da li ga neko traži.</p></details>
+<details style="border-top: 1px solid #333"><summary class="s" style="padding: 16px 0; font-size: 25px; line-height: 1.35">Koliko košta saradnja?</summary><p style="margin: 0; padding: 0 0 20px; color: #c4c4c4">Zavisi od toga šta već imaš. Cenu i uslove dobijaš pisano, posle prijave, pre nego što se na bilo šta obavežeš.</p></details>
+<details style="border-top: 1px solid #333"><summary class="s" style="padding: 16px 0; font-size: 25px; line-height: 1.35">Da li moram na poziv?</summary><p style="margin: 0; padding: 0 0 20px; color: #c4c4c4">Ne moraš. Popuniš prijavu, ja pogledam tvoj profil i odgovorim ti pisano.</p></details>
+<details style="border-top: 1px solid #333"><summary class="s" style="padding: 16px 0; font-size: 25px; line-height: 1.35">Vodiš li i reklame?</summary><p style="margin: 0; padding: 0 0 20px; color: #c4c4c4">Reklame nisu deo ovih 12 nedelja. Prvo pravim put koji prodaje publici koju već imaš.</p></details>
+<details style="border-top: 1px solid #333"><summary class="s" style="padding: 16px 0; font-size: 25px; line-height: 1.35">Šta ako mi trening ne legne?</summary><p style="margin: 0; padding: 0 0 20px; color: #c4c4c4">Javi mi se u roku od 7 dana od kupovine i vraćam ti novac.</p></details>
+</div>
+<p style="margin: 28px 0 0; color: #c4c4c4; text-align: center">Imaš drugo pitanje? Piši mi na <a href="mailto:office@kliker.systems" style="border-bottom: 1px solid #8a8a8a">office@kliker.systems</a></p>
+</div>
+</section>
+
+<section class="end" style="position: relative">
+<div style="position: relative">
+<span data-pt="r" style="position: absolute; top: 0"></span>
+<img src="../slike/dvoja-vrata-kraj.webp" class="shot" alt="Gravura: kliker miruje na kamenom podu ispred dvoja otvorena vrata iz kojih izlazi svetlo" style="display: block; width: 100%; height: auto; aspect-ratio: 2200 / 943">
+<span data-pt="self" data-hole="0.027" style="position: absolute; left: 50%; top: 77.5%"></span>
+<img ref="{{ endRef }}" class="last" src="../slike/kliker.webp" alt="" style="position: absolute; left: 50%; top: 77.5%; width: 5.6%; height: auto; transform: translate(-50%, -50%); border-radius: 50%; background: #000; filter: brightness(1.9); box-shadow: 0 0 70px 8px rgba(255,255,255,.55)">
+</div>
+<div style="max-width: 1376px; margin: 0 auto; padding: 44px clamp(24px, 5vw, 72px) 90px; box-sizing: border-box; text-align: center">
+<h2>Kliker je stao. Ti si na potezu.</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px" class="btns"><a class="cta ghost" href="#sam" style="background-color: #000; color: #fff">Hoću da krenem sam</a><a class="cta" href="#prijava" style="background-color: #fff; color: #000">Prijavi se za saradnju</a></div>
+</div>
+</section>
+<footer style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 44px clamp(24px, 5vw, 72px) 36px; border-top: 1px solid #333; color: #c4c4c4">
+<div id="pismo" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 72px; margin-bottom: 44px; padding: 12px 0 56px; border-bottom: 1px solid #333">
+<img src="../slike/koverta-sveca.webp" alt="Gravura: koverta zapečaćena klikerom pored sveće, mastila i pera" style="flex: 0 1 380px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<div style="flex: 1 1 440px; min-width: 0; max-width: 100%">
+<h2 style="font-size: clamp(32px, 3.4vw, 48px); color: #fff">Nisi još siguran? Pišem ti utorkom.</h2>
+<p style="margin: 16px 0 26px; font-size: 20px">Jedno pismo nedeljno o tome kako se od znanja prave pare. Prvi ćeš saznati i kad trening krene.</p>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<label style="flex: 1 1 240px; min-width: 0; color: #b4b4b4">Tvoj mejl<input type="email" required="{{ true }}" autocomplete="email" placeholder="ime@mejl.com" style="display: block; width: 100%; height: 58px; box-sizing: border-box; background: none; border: 0; border-bottom: 1px solid #fff; border-radius: 0; padding: 0; color: #fff; font-size: 22px"></label>
+<button type="submit" class="cta wide" style="background-color: #fff; color: #000; cursor: pointer">Piši mi</button>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><p role="status" class="s" style="margin: 0; color: #fff; font-size: 30px; line-height: 1.3">Upao si. Vidimo se u utorak.</p></sc-if>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px">
+<a href="#vrh" class="s foot" style="font-size: 26px; line-height: 44px; color: #fff">Nikola Mirković</a>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; color: #fff">
+<a href="https://www.instagram.com/klikersystems/" aria-label="Instagram" style="display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border: 1px solid #4a4a4a; border-radius: 50%"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17 7h.01"></path></svg></a>
+<a href="https://www.youtube.com/@kliker.systems" aria-label="YouTube" style="display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border: 1px solid #4a4a4a; border-radius: 50%"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4"></rect><path d="M10.500 9.500l4 2.500-4 2.500z"></path></svg></a>
+<a href="https://www.linkedin.com/company/klikersystems" aria-label="LinkedIn" style="display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border: 1px solid #4a4a4a; border-radius: 50%"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v9M5 5.500v.01M10 19v-9M10 14c0-5 8-5.500 8 0v5"></path></svg></a>
+<a href="https://wa.me/381695834156" aria-label="WhatsApp" style="display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border: 1px solid #4a4a4a; border-radius: 50%"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.200-4A8 8 0 1 1 8.200 19z"></path><path d="M9 9.500c.5 3 2.500 5 5.500 5.500"></path></svg></a>
+<a href="mailto:office@kliker.systems" aria-label="Mejl" style="display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border: 1px solid #4a4a4a; border-radius: 50%"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg></a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 40px; margin-top: 24px; line-height: 44px; font-size: 16px"><span>© 2026 Kliker Systems LLC</span><span style="display: flex; flex-wrap: wrap; gap: 0 28px"><a href="privatnost.html">Politika privatnosti</a><a href="https://www.kliker.systems/terms-and-conditions">Uslovi korišćenja</a><a href="https://www.kliker.systems">Kliker Systems</a><a href="#vrh">Nazad na vrh</a></span></div>
+</footer>
+
+<sc-if value="{{ pop }}" hint-placeholder-val="{{ false }}">
+<div role="status" class="pop" style="position: fixed; left: 20px; bottom: 20px; z-index: 6; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 40px); box-sizing: border-box; padding: 10px 8px 10px 16px; background: #fff; color: #000; border: 1px solid #000; font-size: 16px; animation: up .5s cubic-bezier(.2,.8,.2,1)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12c4.500-7.500 15.500-7.500 20 0-4.500 7.500-15.500 7.500-20 0z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+<span>{{ watching }} ljudi sada gleda ovu stranu</span>
+<button type="button" aria-label="Zatvori" onClick="{{ closePop }}" style="width: 44px; height: 44px; background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+</div>
+</sc-if>
+
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: difference">
+<img ref="{{ ballRef }}" class="kl" src="../slike/kliker.webp" alt="" style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; filter: brightness(1.7); opacity: 0">
+</div>
+</div></template>
+<div id="strana"></div>
+<script>
+// Mali pogon za referencu: puni {{ rupe }}, <sc-if> i <sc-for>, i menja samo ono što se promenilo.
+class DCLogic { constructor(p) { this.props = p; } setState(o) { Object.assign(this.state, o); if (this.__draw) this.__draw(); } }
+const get = (k, c) => k === 'true' ? true : k === 'false' ? false : k.split('.').reduce((o, p) => o == null ? undefined : o[p], c);
+const HOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/, fill = (t, c) => t.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_, k) => get(k, c) ?? '');
+function build(node, c) {
+  if (node.nodeType === 3) return [{ x: fill(node.data, c) }];
+  if (node.nodeType !== 1) return [];
+  const tag = node.localName, kids = (cc) => [...node.childNodes].flatMap((n) => build(n, cc)), raw = (a) => get(HOLE.exec(node.getAttribute(a))[1], c);
+  if (tag === 'sc-for') return raw('list').flatMap((v) => kids({ ...c, [node.getAttribute('as')]: v }));
+  if (tag === 'sc-if') return [{ tag: 'span', ns: null, a: { style: 'display: contents' }, on: {}, k: raw('value') ? kids(c) : [] }];
+  const a = {}, on = {}; let ref;
+  for (const { name, value } of node.attributes) {
+    const h = HOLE.exec(value), v = h ? get(h[1], c) : fill(value, c);
+    if (name === 'ref') ref = v; else if (/^on/.test(name)) on[name.slice(2)] = v;
+    else if (h && typeof v === 'boolean' && !name.startsWith('aria')) { if (v) a[name] = ''; } else a[name] = String(v);
+  }
+  return [{ tag, ns: node.namespaceURI, a, on, ref, k: kids(c) }];
+}
+function make(v) {
+  if ('x' in v) return v.el = document.createTextNode(v.x);
+  const e = v.el = v.ns ? document.createElementNS(v.ns, v.tag) : document.createElement(v.tag);
+  for (const n in v.a) e.setAttribute(n, v.a[n]);
+  e.__on = v.on; for (const n in v.on) e.addEventListener(n, (ev) => e.__on[n](ev));
+  v.k.forEach((k) => e.append(make(k))); if (v.ref) v.ref(e); return e;
+}
+function patch(o, v) {
+  if (('x' in o) !== ('x' in v) || o.tag !== v.tag) { o.el.replaceWith(make(v)); return; }
+  const e = v.el = o.el; if ('x' in v) { if (o.x !== v.x) e.data = v.x; return; }
+  for (const n in v.a) if (o.a[n] !== v.a[n]) e.setAttribute(n, v.a[n]);
+  for (const n in o.a) if (!(n in v.a)) e.removeAttribute(n);
+  e.__on = v.on; v.k.forEach((k, i) => o.k[i] ? patch(o.k[i], k) : e.append(make(k)));
+  for (let i = v.k.length; i < o.k.length; i++) o.k[i].el.remove();
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const hash = typeof location === 'undefined' ? '' : location.hash;
+    this.state = { t: 0, big: null, way: /^#(sam|prijava|kako|merim|ja|pitanja|pismo)$/.test(hash), on: false, menu: false, sent: false, pop: false, minute: Math.floor(Date.now() / 6e4) };
+    this.closePop = () => { this.popDone = true; this.setState({ pop: false }); };
+    this.barRef = (el) => { this.bar = el; };
+    this.endRef = (el) => { this.end = el; };
+    this.rootRef = (el) => { this.root = el; };
+    this.ballRef = (el) => { this.ball = el; };
+    this.cur = null; this.n = 0;
+    this.tick = () => { this.raf = requestAnimationFrame(this.tick); this.frame(); };
+  }
+  componentDidMount() {
+    this.rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.raf = requestAnimationFrame(this.tick);
+    // Link ka delu koji još nije otvoren prvo otvara stranu, pa vodi do njega.
+    this.onLink = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      const el = a && this.locked() && this.root && a.getAttribute('href').length > 1 && this.root.querySelector(a.getAttribute('href'));
+      if (!el || el.getClientRects().length) return;
+      e.preventDefault();
+      this.setState({ way: true });
+      setTimeout(() => el.scrollIntoView(), 80);
+    };
+    this.onPush = (e) => { if (this.atEnd && !(e.deltaY <= 0)) this.nudge(); };
+    window.addEventListener('click', this.onLink, true);
+    window.addEventListener('wheel', this.onPush, { passive: true });
+    window.addEventListener('touchmove', this.onPush, { passive: true });
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    window.removeEventListener('click', this.onLink, true);
+    window.removeEventListener('wheel', this.onPush);
+    window.removeEventListener('touchmove', this.onPush);
+  }
+  // Strana staje kod kartica dok posetilac ne izabere.
+  locked() { return !this.state.way && typeof window !== 'undefined' && window.innerHeight <= 2400; }
+  nudge() {
+    const now = performance.now();
+    if (this.rm.matches || now - (this.nudged || -9999) < 1600) return;
+    this.nudged = now;
+    this.root.querySelectorAll('.type').forEach((c, i) => c.animate && c.animate([{ transform: 'none', borderColor: '#4a4a4a' }, { transform: 'translateY(-14px)', borderColor: '#ffffff' }, { transform: 'none', borderColor: '#4a4a4a' }], { duration: 520, delay: i * 130, easing: 'ease-in-out' }));
+  }
+  toPath() {
+    setTimeout(() => {
+      const v = this.root && this.root.querySelector('.verd');
+      if (v) v.scrollIntoView({ block: this.side() === 'n' ? 'center' : 'start', behavior: this.rm.matches ? 'auto' : 'smooth' });
+    }, 120);
+  }
+  side() {
+    const { t, big } = this.state;
+    if (t === 1) return 'a';
+    if (t === 2) return big === null ? 'n' : big ? 'b' : 'a';
+    return t ? 'b' : 'n';
+  }
+  // Tačke [data-pt] redom, odozgo nadole. data-g = grupa po kojoj kliker skače.
+  measure() {
+    const R = this.root.getBoundingClientRect(), W = R.width, side = this.side(), holes = [], P = [];
+    const gut = Math.max(12, (Math.max(0, (W - 1376) / 2) + Math.min(72, Math.max(24, W * 0.05))) / 2);
+    const rad = this.ball.offsetWidth / 2;
+    this.root.querySelectorAll('[data-pt]').forEach((e) => {
+      const sd = e.getAttribute('data-side');
+      if ((sd && sd !== side) || !e.getClientRects().length) return;
+      const r = e.getBoundingClientRect(), k = e.getAttribute('data-pt');
+      const x = k === 'l' ? gut : k === 'r' ? W - gut : r.left - R.left + r.width / 2;
+      const y = r.top - R.top + (e.getAttribute('data-top') ? 1 - rad : r.height / 2);
+      const hr = e.getAttribute('data-hole');
+      if (hr) holes.push({ x, y, r: hr * W * Math.max(1, e.parentElement.offsetHeight / (W * 0.4287)) });
+      if (!P.length || y > P[P.length - 1].y + 2) P.push({ x, y, e, g: e.getAttribute('data-g'), row: e.closest('[data-row]') });
+    });
+    if (P.length < 2) return;
+    this.holes = holes;
+    const o = this.P;
+    if (!o || o.length !== P.length || o.some((q, i) => q.e !== P[i].e || Math.abs(q.x - P[i].x) + Math.abs(q.y - P[i].y) > 2)) { this.P = P; this.at = this.hop = null; this.shown = null; }
+    this.rings = [...this.root.querySelectorAll('.ring:not(.hot)')].map((e) => [e, e.getBoundingClientRect().top - R.top + 13, e.getAttribute('data-side')]);
+    this.lits = [...this.root.querySelectorAll('[data-lit]')].map((e) => [e, e.getBoundingClientRect().top - R.top]);
+    if (!this.state.on) this.setState({ on: true });
+  }
+  jump(i, j, left) {
+    const a = this.P[i], b = this.P[j];
+    const far = Math.abs(b.x - a.x) > 200;
+    this.hop = { i, j, t0: performance.now(), d: far ? (left > 2 ? 360 : 680) : left > 2 ? 170 : 430, h: (far ? 70 : 30) + Math.abs(b.y - a.y) * 0.16 };
+  }
+  hit(p) {
+    this.landed = performance.now();
+    if (!p.e.animate) return;
+    if (p.e.classList.contains('tile')) p.e.animate([{ transform: 'none' }, { transform: 'translateY(9px) scaleY(.86)' }, { transform: 'translateY(-4px)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+    else p.e.animate([{ boxShadow: '0 0 0 0 rgba(255,255,255,.75)' }, { boxShadow: '0 0 0 26px rgba(255,255,255,0)' }], { duration: 650, easing: 'ease-out' });
+  }
+  move(t) { this.ball.style.transform = t; this.ball.style.opacity = this.op; this.tf = this.ball.style.transform; }
+  paint(y, still) {
+    const side = this.side();
+    (this.P || []).forEach((p) => { if (p.g && p.row) p.row.classList.toggle('wait', !still && p.y > y + 1); });
+    (this.rings || []).forEach(([e, ry, sd]) => { e.style.background = !still && ry < y && (!sd || sd === side) ? '#fff' : 'none'; });
+    (this.lits || []).forEach(([e, ly]) => { e.style.transition = 'opacity .5s'; e.style.opacity = still || ly < y + 30 ? 1 : 0.3; });
+  }
+  frame() {
+    if (!this.root || !this.ball) return;
+    if (this.tf && this.ball.style.transform !== this.tf) { this.ball.style.transform = this.tf; this.ball.style.opacity = this.op; }
+    const now = performance.now();
+    const end = this.locked() && this.root.getBoundingClientRect().bottom <= window.innerHeight + 4;
+    if (end && !this.atEnd) this.nudge();
+    if (end && this.state.pop) this.closePop();
+    this.atEnd = end;
+    if (this.n++ % 20 === 0) {
+      if (!this.hop && now - (this.landed || 0) > 700) this.measure();
+      const m = Math.floor(Date.now() / 6e4);
+      if (m !== this.state.minute) this.setState({ minute: m });
+      if (this.popAt && Date.now() > this.popAt + 8000 && this.state.pop) this.closePop();
+    }
+    const P = this.P;
+    if (!P) return;
+    const vh = window.innerHeight, still = this.rm.matches || vh > 2400;
+    const top = this.root.getBoundingClientRect().top, H = this.root.offsetHeight;
+    if (!still && -top > 2400 && !this.popAt && !this.popDone) { this.popAt = Date.now(); this.setState({ pop: true }); }
+    if (this.bar) {
+      const go = !still && -top > 900 && (this.pt != null && top > this.pt + 1 ? true : top < (this.pt ?? top) - 1 ? false : this.show);
+      if (go !== this.show) { this.show = go; this.bar.classList.toggle('on', !!go); }
+      this.pt = top;
+    }
+    const y0 = P[0].y, y1 = P[P.length - 1].y;
+    if (still) {
+      if (this.shown === 'still') return;
+      this.shown = 'still'; this.cur = y0; this.at = this.hop = null;
+      this.paint(y0, true);
+      if (this.end) this.end.style.opacity = 1;
+      this.op = 1;
+      this.move('translate(' + P[0].x + 'px,' + y0 + 'px)');
+      return;
+    }
+    const pr = Math.min(1, Math.max(0, -top / Math.max(1, H - vh)));
+    let want = -top < 40 ? y0 : -top + vh * (0.5 + 0.12 * pr);
+    want = Math.min(y1, Math.max(y0, want));
+    const same = (a, b) => P[a] && P[b] && P[a].g && P[a].g === P[b].g;
+    const inside = P.findIndex((p, i) => p.y <= want && same(i, i + 1) && want < P[i + 1].y);
+    if (this.cur == null || Math.abs(want - this.cur) > vh * 1.5) {
+      this.born = this.cur == null ? 0 : now; this.hop = null; this.at = inside < 0 ? null : inside; this.cur = inside < 0 ? want : P[inside].y;
+    }
+    let x, y, sx = 1;
+    if (this.hop) {
+      const h = this.hop, a = P[h.i], b = P[h.j], t = Math.min(1, (now - h.t0) / h.d);
+      x = a.x + (b.x - a.x) * t; y = a.y + (b.y - a.y) * t - h.h * 4 * t * (1 - t);
+      if (t >= 1) { this.at = h.j; this.cur = b.y; this.hop = null; this.hit(b); }
+    } else if (this.at != null) {
+      const i = this.at, c = P[i], age = now - (this.landed || 0);
+      const left = Math.abs((inside < 0 ? (want > c.y ? P.length : 0) : inside) - i);
+      if (same(i, i + 1) && want >= P[i + 1].y) this.jump(i, i + 1, left);
+      else if (same(i, i - 1) && want < c.y - 4) this.jump(i, i - 1, left);
+      else if (Math.abs(want - c.y) > 6 && !(same(i, i + 1) && want > c.y)) this.at = null;
+      x = c.x; y = c.y;
+      if (age < 700) { y -= 15 * Math.exp(-age / 170) * Math.abs(Math.sin(age / 85)); sx = 1 + 0.2 * Math.exp(-age / 60); }
+    } else {
+      const down = want > this.cur;
+      let gate = -1;
+      if (down) gate = P.findIndex((p, i) => p.g && !same(i, i - 1) && p.y > this.cur + 0.01 && p.y <= want);
+      else for (let i = P.length - 1; i >= 0; i--) if (P[i].g && !same(i, i + 1) && P[i].y < this.cur - 0.01 && P[i].y >= want) { gate = i; break; }
+      const goal = gate < 0 ? want : P[gate].y;
+      this.cur += (goal - this.cur) * 0.14;
+      if (gate >= 0 && Math.abs(goal - this.cur) < 3) { this.at = gate; this.cur = goal; this.hit(P[gate]); }
+      let i = 0; while (i < P.length - 2 && P[i + 1].y < this.cur) i++;
+      const a = P[i], b = P[i + 1], u = Math.min(1, Math.max(0, (this.cur - a.y) / (b.y - a.y)));
+      x = a.x + (b.x - a.x) * u * u * (3 - 2 * u); y = this.cur;
+    }
+    const born = Math.min(1, (now - (this.born || 0)) / 450);
+    const key = x.toFixed(1) + '|' + y.toFixed(1) + '|' + sx.toFixed(3) + '|' + born.toFixed(2);
+    if (key === this.shown) return;
+    this.shown = key;
+    const dx = x - (this.px ?? x), dy = y - (this.py ?? y);
+    this.px = x; this.py = y;
+    this.rot = (this.rot || 0) + (this.at != null && !this.hop ? 0 : Math.hypot(dx, dy) * 2.2 * (dy + dx * 0.4 < 0 ? -1 : 1));
+    this.paint(this.hop ? Math.min(P[this.hop.i].y, P[this.hop.j].y) : this.cur, false);
+    let fade = 1;
+    this.holes.forEach((h) => { const k = Math.hypot(x - h.x, y - h.y); fade = Math.min(fade, Math.max(0, Math.min(1, (k - h.r * 0.7) / (h.r * 0.6)))); });
+    this.op = (fade * born).toFixed(2);
+    if (this.end) this.end.style.opacity = Math.max(0, 1 - (y1 - y) / 120).toFixed(2);
+    this.move('translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + sx.toFixed(3) + ',' + (2 - sx).toFixed(3) + ') rotate(' + this.rot.toFixed(1) + 'deg)');
+  }
+  renderVals() {
+    const st = this.state, side = this.side();
+    const left = Math.max(0, Math.floor(new Date(this.props.rok ?? '2027-01-31T20:00:00+01:00').getTime() / 6e4) - st.minute) || 0;
+    const open = left > 0, free = Math.min(4, Math.max(0, this.props.slobodnaMesta ?? 2));
+    const word = (n, a, b, c) => (n % 100 > 10 && n % 100 < 15 ? c : n % 10 === 1 ? a : n % 10 > 1 && n % 10 < 5 ? b : c);
+    const D = Math.floor(left / 1440), H = Math.floor(left / 60) % 24, Mi = left % 60;
+    const type = (n) => ({ on: st.t === n, line: st.t === n ? '#ffffff' : '#4a4a4a', dim: st.t && st.t !== n ? 0.55 : 1, bg: st.t === n ? '#000000' : '#ffffff', ink: st.t === n ? '#ffffff' : '#000000', word: st.t === n ? 'Izabrano' : 'Ovo sam ja', pick: () => {
+      this.setState({ t: n, big: null, way: st.way || n !== 2 });
+      this.toPath();
+    } });
+    const lock = this.locked();
+    const phone = typeof window !== 'undefined' && window.innerWidth <= 760;
+    const L = phone ? 'Kreni sam.' : 'Skreni levo.', D2 = phone ? 'Radimo zajedno.' : 'Skreni desno.';
+    const words = {
+      0: lock ? 'Izaberi jednu karticu da nastaviš.' : 'Kad izabereš, reći ću ti kojim putem da kreneš.',
+      1: L + ' Publika dolazi brže kad se zna šta nudiš, zato prvo složi jednu ponudu.',
+      2: st.big === null ? 'Još samo ovo, pa ti kažem kojim putem.' : st.big ? D2 + ' Dovoljno ljudi već čeka da im nešto ponudiš, pa ti pravim ceo put odjednom.' : L + ' Pitaj svoje ljude šta ih muči i napravi im prvu malu ponudu.',
+      3: D2 + ' Prvo ću naći zašto proizvod stoji, pa tek onda praviti stranicu i mejlove.',
+      4: D2 + ' Treba ti put kojim ljudi kupuju i kad nisi pored telefona.'
+    };
+    return {
+      rootRef: this.rootRef, ballRef: this.ballRef,
+      lock, lockCls: lock ? 'lock' : '', skip: () => { this.setState({ way: true }); setTimeout(() => { const w = this.root && this.root.querySelector('.way'); if (w) w.scrollIntoView({ behavior: this.rm.matches ? 'auto' : 'smooth' }); }, 120); },
+      
+      menu: st.menu, openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      chosen: side !== 'n', goto: side === 'b' ? '#prijava' : '#sam', firstB: side === 'b' ? 'first' : '',
+      open, price: open ? '17 $' : '467 $', freeSeats: free, seats: [0, 1, 2, 3].map((k) => ({ o: k < free ? 1 : 0.22 })),
+      clock: [{ n: D, t: word(D, 'dan', 'dana', 'dana') }, { n: H, t: word(H, 'sat', 'sata', 'sati') }, { n: Mi, t: word(Mi, 'minut', 'minuta', 'minuta') }],
+      pop: st.pop, closePop: this.closePop, watching: this.props.gledaju ?? '[broj]',
+      barRef: this.barRef, endRef: this.endRef,
+      t1: type(1), t2: type(2), t3: type(3), t4: type(4), askSize: st.t === 2, verdict: words[st.t],
+      sizes: [['do 20.000', false], ['više od 20.000', true]].map(([name, v]) => {
+        const on = st.big === v;
+        return { name, on, bg: on ? '#ffffff' : '#000000', ink: on ? '#000000' : '#ffffff', line: on ? '#ffffff' : '#7a7a7a', pick: () => { this.setState({ big: v, way: true }); this.toPath(); } };
+      }),
+      dimA: side === 'b' ? 0.6 : 1, cBg: side === 'b' ? '#161616' : '#ffffff', cInk: side === 'b' ? '#ffffff' : '#000000', cSub: side === 'b' ? '#d0d0d0' : '#4a4a4a', dimB: side === 'a' ? 0.6 : 1,
+      steps: [
+        ['Besplatno', 'Objave i nedeljno pismo. Ljudi vide da znaš o čemu pričaš.'],
+        ['Prvi proizvod', 'Mali i jasan. Rešava jedan problem i od pratioca pravi kupca.'],
+        ['Dodatak', 'Ono što kupcu treba odmah posle: šabloni, primeri, alat.'],
+        ['Program', 'Grupa ili kurs, za one koji hoće ceo put uz tebe.'],
+        ['Rad sa tobom', 'Najskuplje i samo za malo njih, jer je tvoje vreme ograničeno.']
+      ].map((x, i) => ({ name: x[0], text: x[1], off: i * 7 + '%' })),
+      gates: [
+        ['Objava', 'Koja dovodi ljude, a koja samo preglede', 100, 'klikne na link'],
+        ['Stranica', 'Ko ostane da čita i gde ode', 58, 'pročita ponudu'],
+        ['Prijava ili korpa', 'Ko krene, pa stane', 12, 'krene. Ovo popravljam prvo.'],
+        ['Uplata', 'Šta se prodaje i odakle je kupac došao', 7, 'kupi'],
+        ['Sledeća kupovina', 'Ko se vrati i kada', 3, 'kupi ponovo']
+      ].map(([name, text, n, note]) => {
+        let on = '', off = '';
+        for (let k = 0; k < 100; k++) { const c = 'M' + (8 + (k % 25) * 16) + ' ' + (8 + Math.floor(k / 25) * 16) + 'h.01'; if (k < n) on += c; else off += c; }
+        return { name, text, n, note, on: on, off: off || 'M0 0', label: n + ' od 100 ljudi ' + note };
+      }),
+      phases: [
+        ['Istraživanje', 'Šta tvoji ljudi traže i šta bi platili', '1 / 3', '1–2'],
+        ['Ponuda', 'Obećanje, cena i redosled stepenika', '2 / 4', '2–3'],
+        ['Proizvod', 'Ja pišem i montiram, ti snimaš', '3 / 8', '3–7'],
+        ['Prodajni put', 'Stranice, plaćanje, mejlovi, merenje', '5 / 10', '5–9'],
+        ['Sledeća kupovina', 'Šta kupac dobija posle prve', '8 / 11', '8–10'],
+        ['Lansiranje', 'Plan, objave i analiza prvih rezultata', '10 / 13', '10–12']
+      ].map((x) => ({ name: x[0], text: x[1], col: x[2], weeks: x[3] })),
+      sent: st.sent, notSent: !st.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+
+const c = new Component({"rok": "2027-01-31T20:00:00+01:00", "slobodnaMesta": 2, "gledaju": "[broj]"});
+const tpl = [...document.getElementById('sablon').content.childNodes], root = document.getElementById('strana');
+const draw = () => tpl.flatMap((n) => build(n, c.renderVals()));
+let tree = draw(); tree.forEach((v) => root.append(make(v)));
+c.__draw = () => { const n = draw(); n.forEach((v, i) => patch(tree[i], v)); tree = n; };
+c.componentDidMount();
+if (location.hash.length > 1) setTimeout(() => { const e = document.querySelector(location.hash); if (e) e.scrollIntoView(); }, 200);
+</script>
+</body>
+</html>

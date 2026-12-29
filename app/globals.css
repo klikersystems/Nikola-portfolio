@@ -1,0 +1,338 @@
+@import 'tailwindcss' source(none);
+@source '../app';
+@source '../components';
+@source '../content/pocetna.ts';
+
+@theme {
+  --spacing: 4px;
+
+  --color-*: initial;
+  --color-crna: #000;
+  --color-bela: #fff;
+  --color-siva-dc: #dcdcdc;
+  --color-siva-d0: #d0d0d0;
+  --color-siva-c8: #c8c8c8;
+  --color-siva-c4: #c4c4c4;
+  --color-siva-b4: #b4b4b4;
+  --color-siva-b0: #b0b0b0;
+  --color-siva-a8: #a8a8a8;
+  --color-siva-a0: #a0a0a0;
+  --color-siva-8a: #8a8a8a;
+  --color-siva-7a: #7a7a7a;
+  --color-siva-55: #555;
+  --color-siva-4a: #4a4a4a;
+  --color-siva-3d: #3d3d3d;
+  --color-siva-33: #333;
+  --color-siva-1a: #1a1a1a;
+  --color-prazno: #161616;
+  --color-ekran: #0c0c0c;
+
+  --font-serif: var(--pismo-serif), Georgia, serif;
+  --font-sans: var(--pismo-sans), 'Helvetica Neue', sans-serif;
+
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-19: 19px;
+  --text-20: 20px;
+  --text-21: 21px;
+  --text-23: 23px;
+  --text-25: 25px;
+  --text-26: 26px;
+  --text-27: 27px;
+  --text-28: 28px;
+  --text-h1: clamp(50px, 8vw, 116px);
+  --text-h2: clamp(36px, 5vw, 72px);
+  --text-h2-telefon: 37px;
+  --text-ponuda: clamp(34px, 3.6vw, 50px);
+  --text-pismo: clamp(32px, 3.4vw, 48px);
+  --text-podnaslov: clamp(28px, 3.2vw, 44px);
+  --text-recenica: clamp(27px, 3.1vw, 43px);
+  --text-preporuka: clamp(24px, 2.6vw, 36px);
+
+  --tracking-h1: -0.035em;
+  --tracking-h2: -0.028em;
+  --tracking-h3: -0.02em;
+
+  --spacing-ivica: clamp(24px, 5vw, 72px);
+  --container-sadrzaj: 1376px;
+  --ease-meko: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Prelomi: telefon do 760, tablet 761 do 1040, računar iznad. */
+@custom-variant tel (@media (max-width: 760px));
+@custom-variant tab (@media (min-width: 761px) and (max-width: 1040px));
+/* Ponude stoje jedna ispod druge: meri se širina sekcije #put. */
+@custom-variant ispod {
+  @container put (max-width: 1039.98px) {
+    @slot;
+  }
+}
+/* Izabran put, vidi lib/put.ts. */
+@custom-variant put-a (:where(html[data-put='a']) &);
+@custom-variant put-b (:where(html[data-put='b']) &);
+
+@layer base {
+  body {
+    background: var(--color-crna);
+    color: var(--color-bela);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.04;
+    letter-spacing: var(--tracking-h2);
+    text-wrap: balance;
+  }
+  @media (max-width: 760px) {
+    h2 {
+      font-size: var(--text-h2-telefon);
+    }
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::placeholder {
+    color: #757575;
+    opacity: 1;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+  }
+  /* Polja imaju natpis odmah iznad, pa okvir stoji uz samo polje. */
+  :is(input, textarea, select):focus-visible {
+    outline-offset: 0;
+  }
+  ::selection {
+    background: var(--color-bela);
+    color: var(--color-crna);
+  }
+}
+
+@utility sadrzaj {
+  max-width: var(--container-sadrzaj);
+  margin-inline: auto;
+  padding-inline: var(--spacing-ivica);
+}
+
+@layer components {
+  .dugme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 0 32px;
+    border: 1px solid var(--color-bela);
+    font-size: 19px;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .dugme:hover {
+    text-decoration: none;
+  }
+  @media (max-width: 760px) {
+    .dugme {
+      min-height: 56px;
+      padding: 0 18px;
+      font-size: 18px;
+    }
+  }
+  .dugme-belo {
+    background: var(--color-bela);
+    color: var(--color-crna);
+  }
+  .dugme-crno {
+    background: var(--color-crna);
+    color: var(--color-bela);
+  }
+  @media (hover: hover) {
+    .dugme-belo:hover {
+      background: var(--color-crna);
+      color: var(--color-bela);
+    }
+    .dugme-crno:hover {
+      background: var(--color-bela);
+      color: var(--color-crna);
+    }
+  }
+
+  /* Krug na putu klikera. */
+  .krug {
+    display: block;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--color-siva-7a);
+    border-radius: 50%;
+  }
+  .krug-pun {
+    background: var(--color-bela);
+  }
+
+  /* Redovi koje kliker pali. Klasu .ceka dodaje i skida motor klikera. */
+  .red-tamni {
+    transition: opacity 0.35s;
+  }
+  .red-tamni.ceka {
+    opacity: 0.42;
+  }
+  .ceka .krug-pun {
+    background: none;
+  }
+  .faza-naziv {
+    transition: color 0.3s;
+  }
+  .ceka .faza-naziv {
+    color: #767676;
+  }
+  .plocica {
+    background: linear-gradient(#000, #000) no-repeat 0 0/100% 100% #e4e4e4;
+    color: var(--color-bela);
+    transition:
+      background-size 0.45s var(--ease-meko),
+      color 0.25s;
+  }
+  .ceka .plocica {
+    background-size: 0 100%;
+    color: var(--color-siva-55);
+  }
+
+  /* Gornja traka. */
+  .traka {
+    transform: translateY(-110%);
+    visibility: hidden;
+    transition:
+      transform 0.35s,
+      visibility 0.35s;
+  }
+  .traka[data-vidi='1'] {
+    transform: none;
+    visibility: visible;
+  }
+
+  /* Kliker sa trouglom u ramu za video. */
+  .kliker-play {
+    width: clamp(72px, 11vw, 132px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M39 29v42l35-21z' fill='%23fff' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center/100%,
+      url('../slike/kliker.webp') center/cover;
+    box-shadow:
+      0 0 0 1px #fff,
+      0 0 70px rgba(255, 255, 255, 0.28);
+  }
+
+  /* Kliker koji miruje na sporednim stranama, sa istim sjajem kao na kraju početne. */
+  .kliker-miruje {
+    width: 104px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: url('../slike/kliker.webp') center/cover;
+    box-shadow: 0 0 70px 8px rgba(255, 255, 255, 0.4);
+    filter: brightness(1.6);
+  }
+
+  .pitanje summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .pitanje summary::-webkit-details-marker {
+    display: none;
+  }
+  .pitanje summary::after {
+    content: '+';
+    flex: none;
+    width: 26px;
+    text-align: center;
+    font-size: 32px;
+    line-height: 1;
+  }
+  .pitanje[open] summary::after {
+    content: '–';
+  }
+
+  /* Politika privatnosti: običan tekst na beloj strani. */
+  .dokument a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .dokument a:hover {
+    color: var(--color-siva-55);
+  }
+  .dokument h2 {
+    margin: 52px 0 12px;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .dokument p {
+    margin-bottom: 14px;
+  }
+  .dokument ul {
+    margin-bottom: 14px;
+    padding-left: 22px;
+    list-style: disc;
+  }
+  .dokument li {
+    margin-bottom: 8px;
+    text-wrap: pretty;
+  }
+}
+
+/* Strana stoji kod kartica dok posetilac ne izabere (specifikacija 5.1).
+   Klasu dodaje skripta pre prvog crtanja, pa je bez JavaScript-a sve otključano.
+   Na izuzetno visokom prozoru (tako Google crta stranu) zaključavanja nema. */
+@media (max-height: 2400px) {
+  html.zakljucano #put ~ section,
+  html.zakljucano #put ~ footer,
+  html.zakljucano .put-otvoren {
+    display: none;
+  }
+  html.zakljucano .preporuka {
+    min-height: 0;
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes iskoci {
+  from {
+    transform: translateY(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
