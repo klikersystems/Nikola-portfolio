@@ -6,19 +6,22 @@ import { MejlPotvrda } from '@/emails/potvrda'
 import { napraviZeton, procitajZeton } from '@/lib/link-potvrde'
 import { previseSlanja } from '@/lib/ogranicenje'
 import { dodajKontakt, posaljiMejl } from '@/lib/posta'
-import { semaMejla, semaPorekla } from '@/lib/provera'
+import { semaFaze, semaImena, semaMejla, semaPorekla } from '@/lib/provera'
 import type { Poreklo } from '@/lib/poreklo'
 
-type Upis = { mejl: string; trening: boolean; poreklo: Poreklo; zamka: string }
+type Upis = { mejl: string; ime: string; faza: string; poreklo: Poreklo; zamka: string }
 
 /** Prvi korak: šalje mejl sa linkom za potvrdu. Adresa se još nigde ne upisuje. */
 export async function traziPotvrdu(upis: Upis): Promise<'poslato' | 'mejl' | 'greska'> {
   const mejl = semaMejla.safeParse(upis?.mejl)
   if (!mejl.success) return 'mejl'
+  const ime = semaImena.safeParse(upis.ime)
+  const faza = semaFaze.safeParse(upis.faza)
+  if (!ime.success || !faza.success) return 'greska'
   if (upis.zamka || (await previseSlanja('pismo', 5))) return 'greska'
   const { izvor, kampanja } = semaPorekla.parse(upis.poreklo ?? {})
 
-  const zeton = napraviZeton({ mejl: mejl.data, trening: upis.trening === true, izvor, kampanja })
+  const zeton = napraviZeton({ mejl: mejl.data, ime: ime.data, faza: faza.data, izvor, kampanja })
   if (!zeton) return 'greska'
   const sajt =
     process.env.NODE_ENV === 'development'

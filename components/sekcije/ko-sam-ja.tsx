@@ -1,11 +1,9 @@
 import Image from 'next/image'
 import { futer, koSamJa } from '@/content/pocetna'
-import { Tacka } from '../osnovno'
 
 export function KoSamJa() {
   return (
-    <section id="ja" className="sadrzaj flex flex-wrap items-end gap-x-18 gap-y-12 pt-27.5 tel:py-15">
-      <Tacka gde="r" className="-mt-10 -mb-12 h-px basis-full" />
+    <section id="ja" className="sadrzaj flex flex-wrap items-end gap-x-18 gap-y-12 pt-39.5 tel:pt-27 tel:pb-15">
       <div className="min-w-0 flex-[1_1_460px] pb-22.5">
         <h2>{koSamJa.naslov}</h2>
         <div className="mt-8 max-w-[32em] space-y-5 text-20 text-siva-d0">

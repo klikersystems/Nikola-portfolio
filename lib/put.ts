@@ -9,32 +9,32 @@ export type Kartica = 1 | 2 | 3 | 4
 export type Strana = 'a' | 'b' | 'n'
 export type Put = {
   kartica: Kartica | null
-  /** Odgovor na pitanje kod kartice 2: true je više od 20.000 pratilaca. */
-  preko20: boolean | null
+  /** Odgovor na pitanje kod kartica 2, 3 i 4: true je više od 50.000 pratilaca. */
+  preko50: boolean | null
   otvoreno: boolean
 }
 
 export const KLJUC = 'put'
 /** Delovi strane koji su sakriveni dok je zaključano. */
-export const SAKRIVENA_SIDRA = ['sam', 'prijava', 'kako', 'merim', 'ja', 'pitanja', 'pismo']
+export const SAKRIVENA_SIDRA = ['sam', 'zajedno', 'merim', 'pitanja', 'pismo']
 /** Iznad ove visine prozora zaključavanja nema, isto kao u globals.css. */
 export const NAJVISI_PROZOR = 2400
 
-export const NA_SERVERU: Put = { kartica: null, preko20: null, otvoreno: true }
+export const NA_SERVERU: Put = { kartica: null, preko50: null, otvoreno: true }
 
 let stanje: Put | null = null
 const slusaoci = new Set<() => void>()
 
 function procitaj(): Put {
   const sidro = SAKRIVENA_SIDRA.includes(location.hash.slice(1))
-  const pocetno: Put = { kartica: null, preko20: null, otvoreno: !podesavanja.zaustaviKodKartica || sidro }
+  const pocetno: Put = { kartica: null, preko50: null, otvoreno: !podesavanja.zaustaviKodKartica || sidro }
   try {
     const s = JSON.parse(sessionStorage.getItem(KLJUC) ?? 'null') as Partial<Put> | null
     if (!s) return pocetno
     const kartica = s.kartica && [1, 2, 3, 4].includes(s.kartica) ? s.kartica : null
     return {
       kartica,
-      preko20: kartica === 2 && typeof s.preko20 === 'boolean' ? s.preko20 : null,
+      preko50: kartica && kartica > 1 && typeof s.preko50 === 'boolean' ? s.preko50 : null,
       otvoreno: pocetno.otvoreno || s.otvoreno === true,
     }
   } catch {
@@ -44,10 +44,10 @@ function procitaj(): Put {
 
 export const put = (): Put => (stanje ??= procitaj())
 
-export function strana({ kartica, preko20 }: Put): Strana {
+export function strana({ kartica, preko50 }: Put): Strana {
   if (kartica === 1) return 'a'
-  if (kartica === 2) return preko20 === null ? 'n' : preko20 ? 'b' : 'a'
-  return kartica ? 'b' : 'n'
+  if (!kartica || preko50 === null) return 'n'
+  return preko50 ? 'b' : 'a'
 }
 
 /** Upisuje stanje na <html>, odakle ga čitaju stilovi i motor klikera. */

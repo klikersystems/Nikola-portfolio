@@ -29,13 +29,13 @@ export default function Pocetna() {
       <Brojke />
       <Prepoznavanje />
       <GdeCuri />
+      <KoSamJa />
+      <Stepenici />
       <Rezultati />
       <Izjave />
       <Put />
-      <Stepenici />
       <Nedelje />
       <Merim />
-      <KoSamJa />
       <KomeNeMogu />
       <Pitanja />
       <Kraj />

@@ -14,6 +14,8 @@ Ovo je jedini dokument koji opisuje ceo sajt: šta je na strani, šta se dešava
 
 Ako se ovaj dokument i referenca razlikuju u izgledu, važi referenca. Ako se razlikuju u ponašanju formi, podataka i merenja, važi ovaj dokument.
 
+> **Izmenjeno 30. 12. 2026.** Strane, put kupca, cene i granica od 50.000 pratilaca su novi (Nikolina odluka). Važi ono što piše u `CLAUDE.md` i `content/`. Gde se ovaj dokument razlikuje u strukturi, tekstu ili cenama, ostao je kao istorija. Izgled i ponašanje važe i dalje.
+
 ---
 
 ## 1. Cilj
@@ -104,7 +106,7 @@ Sve su crno-bele gravure sa linijama na čistoj crnoj, bez vidljive ivice, pa se
 | `prvi-ekran-kugla-planina` | Prvi ekran, preko cele širine |
 | `okvir-video` | Ram oko VSL videa |
 | `covek-telefon` | „Možda ti je ovo poznato“ |
-| `daske-bunar` | „Evo gde ti curi“ |
+| `bunar-klikeri` | „Evo gde ti curi“ |
 | `mikrofon`, `kofer`, `sake-biljka` | Rezultati: Jelena, Ivana, Danica |
 | `kartica-1-fioka`, `kartica-2-postolje`, `kartica-3-izlog`, `kartica-4-ruka` | Četiri kartice „Gde si ti sada?“ |
 | `raskrsnica-suma` | Raskrsnica iznad dve ponude |
@@ -174,7 +176,7 @@ Posle izbora:
 - Ispod kartica se pojavi rečenica sa preporukom (Dodatak A). Na računaru kaže „Skreni levo.“ ili „Skreni desno.“, a na telefonu „Kreni sam.“ ili „Radimo zajedno.“, jer su ponude tamo jedna ispod druge.
 - Na telefonu se pojavi i dugme „Pokaži mi moj put“, koje vodi na preporučenu ponudu. Ako je put B, ta ponuda je na telefonu prva.
 - Strana se sama pomeri do preporuke, a put se otvara odozgo nadole (0,9 sekundi).
-- Kliker ide niz preporučenu stranu. Druga ponuda je na 60% vidljivosti. Kad je put B, bela kartica sa cenom postaje tamna, da ne odvlači pažnju.
+- Kliker ide niz preporučenu stranu. Preporučena ponuda je bela kartica sa oznakom „Tvoj put“, a druga je crna. Dok se ne izabere, bela je „Radimo zajedno“ (odluka 29. 12. 2026).
 
 **[NOVO] za pravi sajt:**
 
@@ -185,6 +187,8 @@ Posle izbora:
 - Prekidač `zaustaviKodKartica` u podešavanjima isključuje zaustavljanje bez menjanja koda.
 
 ### 5.2 Kliker
+
+> **Zamenjeno 29. 12. 2026.** Kliker više ne putuje niz stranu. Pojavljuje se samo na krugovima u spiskovima. Važi ono što piše u `CLAUDE.md` i `components/kliker/motor.ts`, a opis ispod je ostao kao istorija.
 
 Jedan element od 44px (24px na telefonu) sa `mix-blend-mode: difference`, da se vidi i na beloj sekciji. Ne prima klikove i sakriven je za čitače ekrana.
 
@@ -403,7 +407,7 @@ Odluke iz razgovora između Nikole i Claude-a, da se ne vraćaju stare ideje.
 | Strana ostaje duga | Nikola je izričito tražio da se ne skraćuje |
 | Ne pominjati „Leverage Pad“ | Zamenjeno sa „Prva ponuda za 7 dana“ |
 | Ne pominjati Niš | Nikolina odluka |
-| Piše se „ja“, ne „mi“ | Lični brend. Brat Jovan se pominje u sekciji „Ko sam ja“ |
+| Piše se „ja“, ne „mi“ | Lični brend. Na sajtu je samo Nikola (odluka 29. 12. 2026) |
 | Bez linije putanje klikera | Bila je nacrtana, pa izbačena. Kliker sam priča priču |
 | Kliker skače i boji pločice | Nikolina ideja |
 | Strana staje kod kartica | Ranije se nije videlo da kartice treba da se kliknu |
@@ -651,7 +655,7 @@ Primer na 100 ljudi, da vidiš kako čitam put. Ovo nisu podaci klijenta.
 Jedno znanje, prodato na pet načina.  
 Ja sam Nikola. Počeo sam tako što sam vodio rast jednoj vokalnoj trenerici. Završio sam prodajući isto njeno znanje kao kurs, časove, mini kurseve, radionice i nagradne igre.  
 Tada mi je kliknulo. Znanje je jedno, a posao je napraviti put do njega.  
-Danas Kliker Systems vodim sa bratom Jovanom. Ja smišljam ponudu i prodaju i s tobom pričam ja. On se brine da tehnika radi.
+Danas vodim Kliker Systems. Smišljam ponudu, gradim prodaju i s tobom pričam lično ja.
 
 ### 14. Kome ne mogu da pomognem
 
@@ -711,7 +715,7 @@ Nazad na vrh
 |---|---|
 | `prvi-ekran-kugla-planina` | Gravura: čovek na steni gleda u ogroman stakleni kliker koji lebdi iznad planina |
 | `covek-telefon` | Gravura: čovek u mračnoj sobi drži telefon iz kog klikeri odlaze u tamu |
-| `daske-bunar` | Gravura: klikeri propadaju kroz rupe u daskama u bunar bez dna |
+| `bunar-klikeri` | Gravura: klikeri propadaju kroz rupe u daskama u bunar bez dna |
 | `mikrofon` | Gravura: mikrofon iz kog se šire krugovi zvuka |
 | `kofer` | Gravura: stari kofer na planinskom putu iz kog izlazi zvezdano nebo |
 | `sake-biljka` | Gravura: dve šake drže mladu biljku koja svetli |

@@ -6,16 +6,16 @@ export const mejlKandidatu = {
   naslov: 'Tvoja prijava je stigla',
   pozdrav: (ime: string) => `Zdravo, ${ime}.`,
   pasusi: [
-    'Stigla mi je tvoja prijava za saradnju. Pogledaću tvoj profil i pisano ti poslati odgovor.',
-    'Ako vidim da mogu da ti pomognem, dobićeš predlog i cenu. Ako ne mogu, i to ću ti reći.',
+    'Stigla mi je tvoja prijava za Kliker Partnerstvo. Sada gledam tvoj profil i odgovore.',
+    'Ako se uklapamo, javljam ti se da zakažemo poziv. Ako ne, i to ću ti reći.',
     'Želiš nešto da dodaš? Samo odgovori na ovaj mejl.',
   ],
   potpis: opste.ime,
 }
 
 export const mejlPotvrda = {
-  naslov: 'Potvrdi adresu za pismo utorkom',
-  pasusi: ['Zdravo.', 'Tražio si moje pismo utorkom. Još samo potvrdi da je ovo tvoja adresa:'],
+  naslov: 'Tvoj 30-dnevni plan: potvrdi adresu',
+  pasusi: ['Zdravo.', 'Tražio si plan „Od znanja do prve naplate“. Još samo potvrdi da je ovo tvoja adresa i plan ti stiže:'],
   dugme: 'Potvrdi adresu',
   napomena: 'Link važi 48 sati. Ako ovo nisi tražio, samo obriši mejl i ništa ti neće stizati.',
   potpis: opste.ime,

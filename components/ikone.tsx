@@ -28,6 +28,13 @@ export const IkonaZatvori = ({ velicina = 26 }: { velicina?: number }) => (
     <path d="M5 5l14 14M19 5L5 19" />
   </Ikona>
 )
+export const IkonaKvacica = () => (
+  <span className="mt-0.5 flex-none">
+    <Ikona velicina={22}>
+      <path d="M4 12.5l5.500 5.500L20 6.500" />
+    </Ikona>
+  </span>
+)
 export const IkonaOko = () => (
   <Ikona velicina={24}>
     <path d="M2 12c4.500-7.500 15.500-7.500 20 0-4.500 7.500-15.500 7.500-20 0z" />

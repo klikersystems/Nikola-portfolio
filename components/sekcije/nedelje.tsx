@@ -4,13 +4,10 @@ export function Nedelje() {
   return (
     <section className="bg-bela text-crna">
       <div className="sadrzaj relative py-25 tel:py-16">
-        {/* Kliker dolazi iznad prve pločice, pa tek onda skoči na nju. */}
-        <span data-pt="self" className="absolute top-15 left-[70%]" />
-        <div className="mb-13">
+        <div className="mb-5.5">
           <h2>{nedelje.naslov}</h2>
           <p className="mt-4.5 max-w-[28em] text-siva-4a">{nedelje.opis}</p>
         </div>
-        <span data-pt="self" data-g="faze" className="-mt-7.5 mb-7.5 ml-[70%] block w-0" />
         {nedelje.faze.map((f) => (
           <div
             key={f.naslov}
@@ -23,7 +20,6 @@ export function Nedelje() {
             </div>
             <div className="col-[6/-1] grid h-9 grid-cols-12 tel:col-span-full">
               <div
-                data-pt="self"
                 data-top="1"
                 data-g="faze"
                 style={{ gridColumn: `${f.od} / ${f.do + 1}` }}

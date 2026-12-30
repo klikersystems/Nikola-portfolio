@@ -1,14 +1,12 @@
 import type { CSSProperties } from 'react'
 import { stepenici } from '@/content/pocetna'
-import { KrugZaSkok, Tacka } from '../osnovno'
+import { KrugZaSkok } from '../osnovno'
 
 export function Stepenici() {
   return (
     <section id="kako" className="sadrzaj pt-22.5 pb-27.5 tel:py-15">
-      <Tacka gde="l" className="block" />
       <h2 className="max-w-[13em]">{stepenici.naslov}</h2>
       <p className="mt-5.5 mb-7 max-w-[34em] text-20 text-siva-b4">{stepenici.opis}</p>
-      <Tacka gde="l" className="mb-7 block" />
       {stepenici.stavke.map((s, i) => (
         <div
           key={s.naslov}

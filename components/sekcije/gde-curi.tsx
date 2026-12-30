@@ -1,16 +1,15 @@
-import Image from 'next/image'
 import { gdeCuri } from '@/content/pocetna'
+import { Gravura } from '../gravura/gravura'
 import { KrugZaSkok } from '../osnovno'
 
 export function GdeCuri() {
   return (
     <section className="sadrzaj flex flex-wrap items-center gap-x-18 gap-y-12 pt-32.5 pb-25 tel:py-15">
-      <Image
-        src={gdeCuri.slika.src}
-        alt={gdeCuri.slika.alt}
-        quality={85}
-        sizes="(max-width: 640px) 90vw, 560px"
-        className="aspect-4/5 w-full max-w-140 min-w-0 flex-[1_1_380px] object-cover tel:aspect-square tab:mx-auto"
+      <Gravura
+        slika={gdeCuri.slika}
+        snimak="/snimci/bunar.mp4"
+        sizes="(max-width: 640px) 90vw, 640px"
+        className="relative aspect-4/5 w-full max-w-160 min-w-0 flex-[1_1_380px] tel:aspect-5/6 tab:mx-auto"
       />
       <div className="min-w-0 flex-[1_1_460px]">
         <h2>{gdeCuri.naslov}</h2>

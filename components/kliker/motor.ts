@@ -1,32 +1,33 @@
 import gsap from 'gsap'
-import { jeZakljucano, NAJVISI_PROZOR, type Strana } from '@/lib/put'
+import { jeZakljucano, NAJVISI_PROZOR } from '@/lib/put'
 
-// Motor klikera, prenet iz reference sa istim brojevima (specifikacija 5.2).
-// Kliker ide po nevidljivim tačkama [data-pt], odozgo nadole. Putanja se nikad ne crta.
+// Motor klikera. Kliker ne putuje niz stranu: padne na prvi krug u spisku, skače sa kruga
+// na krug kako posetilac skroluje i tu ostane. Kad dođe sledeći spisak, pojavi se na njemu.
+// Spisak čine tačke [data-g="ime"], a red koji se pali je najbliži [data-row].
 
-type Tacka = { x: number; y: number; el: HTMLElement; grupa: string | null; red: HTMLElement | null }
-type Rupa = { x: number; y: number; r: number }
-type Skok = { od: number; do: number; pocetak: number; traje: number; visina: number }
-type Krug = { el: HTMLElement; y: number; strana: string | null }
+type Tacka = { x: number; y: number; el: HTMLElement; red: HTMLElement | null }
 type Recenica = { el: HTMLElement; y: number }
+type Potez =
+  | { vrsta: 'pada'; na: number; pocetak: number }
+  | { vrsta: 'skace'; od: number; na: number; pocetak: number; traje: number; visina: number }
+  | { vrsta: 'stoji'; na: number; pocetak: number }
+  | { vrsta: 'nestaje'; x: number; y: number; pocetak: number }
+
+const PAD = 420
+const NESTAJANJE = 180
+const VISINA_PADA = 110
 
 export class MotorKlikera {
-  private tacke: Tacka[] | null = null
-  private rupe: Rupa[] = []
-  private krugovi: Krug[] = []
+  private grupe: Tacka[][] = []
   private recenice: Recenica[] = []
-
-  /** Visina na kojoj je kliker, null pre prvog kadra. */
-  private visina: number | null = null
-  /** Tačka na kojoj kliker stoji, ako stoji. */
-  private na: number | null = null
-  private skok: Skok | null = null
-  private sleteo = -Infinity
-  private pojavljen = 0
-  private prosliX: number | null = null
-  private prosliY: number | null = null
+  /** Spisak na kom je kliker, -1 dok nije ni na jednom. */
+  private grupa = -1
+  private potez: Potez | null = null
+  private x = 0
+  private y = 0
   private ugao = 0
-  private prikazano: string | null = null
+  private prikazano = ''
+  private obojeno = ''
 
   private visinaStrane = 0
   private trebaMeriti = true
@@ -37,7 +38,6 @@ export class MotorKlikera {
   constructor(
     private koren: HTMLElement,
     private kliker: HTMLElement,
-    private krajnji: HTMLElement | null,
     /** Zove se kad posetilac stigne do dna zaključane strane. */
     private naDnu: () => void,
   ) {}
@@ -66,76 +66,40 @@ export class MotorKlikera {
     this.ciscenje.forEach((f) => f())
   }
 
-  private strana(): Strana {
-    return (document.documentElement.dataset.put as Strana | undefined) ?? 'n'
-  }
-
   private izmeri() {
     this.trebaMeriti = false
     const R = this.koren.getBoundingClientRect()
-    const W = R.width
-    const strana = this.strana()
-    const rupe: Rupa[] = []
-    const T: Tacka[] = []
-    this.visinaStrane = R.height
-    const margina = Math.max(12, (Math.max(0, (W - 1376) / 2) + Math.min(72, Math.max(24, W * 0.05))) / 2)
     const poluprecnik = this.kliker.offsetWidth / 2
-
-    this.koren.querySelectorAll<HTMLElement>('[data-pt]').forEach((el) => {
-      const { pt, side, top, hole, g } = el.dataset
-      if ((side && side !== strana) || !el.getClientRects().length) return
+    const poImenu = new Map<string, Tacka[]>()
+    this.visinaStrane = R.height
+    this.koren.querySelectorAll<HTMLElement>('[data-g]').forEach((el) => {
+      if (!el.getClientRects().length) return
       const r = el.getBoundingClientRect()
-      const x = pt === 'l' ? margina : pt === 'r' ? W - margina : r.left - R.left + r.width / 2
-      const y = r.top - R.top + (top ? 1 - poluprecnik : r.height / 2)
-      if (hole) {
-        const visinaSlike = el.parentElement?.offsetHeight ?? 0
-        rupe.push({ x, y, r: Number(hole) * W * Math.max(1, visinaSlike / (W * 0.4287)) })
-      }
-      if (!T.length || y > T[T.length - 1].y + 2) {
-        T.push({ x, y, el, grupa: g ?? null, red: el.closest<HTMLElement>('[data-row]') })
-      }
+      const ime = el.dataset.g!
+      const tacke = poImenu.get(ime) ?? []
+      tacke.push({
+        x: r.left - R.left + r.width / 2,
+        y: r.top - R.top + (el.dataset.top ? 1 - poluprecnik : r.height / 2),
+        el,
+        red: el.closest<HTMLElement>('[data-row]'),
+      })
+      poImenu.set(ime, tacke)
     })
-    if (T.length < 2) return
-
-    this.rupe = rupe
-    const stare = this.tacke
-    const drugacije =
-      !stare ||
-      stare.length !== T.length ||
-      stare.some((q, i) => q.el !== T[i].el || Math.abs(q.x - T[i].x) + Math.abs(q.y - T[i].y) > 2)
-    if (drugacije) {
-      this.tacke = T
-      this.na = null
-      this.skok = null
-    }
-    this.prikazano = null
-    this.krugovi = [...this.koren.querySelectorAll<HTMLElement>('.krug:not(.krug-pun)')].map((el) => ({
-      el,
-      y: el.getBoundingClientRect().top - R.top + 13,
-      strana: el.dataset.side ?? null,
-    }))
-    this.recenice = [...this.koren.querySelectorAll<HTMLElement>('[data-lit]')].map((el) => ({
-      el,
-      y: el.getBoundingClientRect().top - R.top,
-    }))
-  }
-
-  private skoci(T: Tacka[], i: number, j: number, kasni: number, sada: number) {
-    const a = T[i]
-    const b = T[j]
-    const dalek = Math.abs(b.x - a.x) > 200
-    this.skok = {
-      od: i,
-      do: j,
-      pocetak: sada,
-      traje: dalek ? (kasni > 2 ? 360 : 680) : kasni > 2 ? 170 : 430,
-      visina: (dalek ? 70 : 30) + Math.abs(b.y - a.y) * 0.16,
-    }
+    // Spisak se pamti po prvoj tački, jer otvaranje strane dodaje nove spiskove.
+    const stara = this.grupe[this.grupa]?.[0]?.el
+    this.grupe = [...poImenu.values()]
+    this.grupa = stara ? this.grupe.findIndex((g) => g[0].el === stara) : -1
+    if (this.grupa < 0) this.potez = null
+    this.recenice = [...this.koren.querySelectorAll<HTMLElement>('[data-lit]')].map((el) => {
+      el.style.transition = 'opacity .5s'
+      return { el, y: el.getBoundingClientRect().top - R.top }
+    })
+    this.prikazano = ''
+    this.obojeno = ''
   }
 
   /** Kliker je sleteo: pločica se ulegne, a krug pusti talas. */
-  private udari({ el }: Tacka, sada: number) {
-    this.sleteo = sada
+  private udari({ el }: Tacka) {
     if (el.classList.contains('plocica')) {
       gsap.fromTo(
         el,
@@ -163,147 +127,145 @@ export class MotorKlikera {
     }
   }
 
-  /** Pali sve iznad date visine. */
-  private oboji(y: number, sveUpaljeno: boolean) {
-    const strana = this.strana()
-    this.tacke?.forEach((p) => {
-      if (p.grupa && p.red) p.red.classList.toggle('ceka', !sveUpaljeno && p.y > y + 1)
-    })
-    this.krugovi.forEach((k) => {
-      k.el.style.background = !sveUpaljeno && k.y < y && (!k.strana || k.strana === strana) ? '#fff' : 'none'
-    })
+  /** Pali redove do date tačke u datom spisku i rečenice iznad date visine. */
+  private oboji(grupa: number, tacka: number, visina: number) {
+    const upaljene = this.recenice.filter((r) => r.y < visina).length
+    const kljuc = `${grupa}|${tacka}|${upaljene}`
+    if (kljuc === this.obojeno) return
+    this.obojeno = kljuc
+    this.grupe.forEach((g, i) =>
+      g.forEach((p, j) => p.red?.classList.toggle('ceka', i > grupa || (i === grupa && j > tacka))),
+    )
     this.recenice.forEach((r) => {
-      r.el.style.transition = 'opacity .5s'
-      r.el.style.opacity = sveUpaljeno || r.y < y + 30 ? '1' : '0.3'
+      r.el.style.opacity = r.y < visina ? '1' : '0.3'
     })
+  }
+
+  /** Spisak do kog je posetilac stigao i poslednja tačka u njemu iznad date visine. */
+  private cilj(visina: number): [number, number] {
+    for (let i = this.grupe.length - 1; i >= 0; i--) {
+      const j = this.grupe[i].findLastIndex((p) => p.y <= visina)
+      if (j >= 0) return [i, j]
+    }
+    return [-1, -1]
   }
 
   private kadar = () => {
     const sada = performance.now()
     const vh = window.innerHeight
     const top = this.koren.getBoundingClientRect().top
+    const p = this.potez
 
     // Merenje čeka da se skok i odskok završe, da se pločica ne bi merila dok je ulegnuta.
-    if (this.trebaMeriti && !this.skok && sada - this.sleteo > 700) this.izmeri()
+    if (this.trebaMeriti && (!p || (p.vrsta === 'stoji' && sada - p.pocetak > 700))) this.izmeri()
 
     const dno = jeZakljucano() && top + this.visinaStrane <= vh + 4
     if (dno && !this.dno) this.naDnu()
     this.dno = dno
 
-    const T = this.tacke
-    if (!T) return
-    const prva = T[0].y
-    const poslednja = T[T.length - 1].y
-
     if (this.mirno.matches || vh > NAJVISI_PROZOR) {
-      if (this.prikazano === 'mirno') return
-      this.prikazano = 'mirno'
-      this.visina = prva
-      this.na = null
-      this.skok = null
-      this.oboji(prva, true)
-      if (this.krajnji) this.krajnji.style.opacity = '1'
-      this.kliker.style.transform = `translate(${T[0].x}px,${prva}px)`
-      this.kliker.style.opacity = '1'
+      this.kliker.style.opacity = '0'
+      this.grupa = -1
+      this.potez = null
+      return this.oboji(this.grupe.length, 0, Infinity)
+    }
+
+    // Red se pali kad pređe 60% prozora. Pri samom dnu strane se pali sve što je ostalo.
+    const doDna = this.visinaStrane + top - vh
+    const visina = -top + vh * (0.6 + 0.4 * Math.max(0, 1 - doDna / 200))
+    const [grupa, tacka] = this.cilj(visina)
+    this.pomeri(grupa, tacka, sada)
+
+    // Dok kliker pada ili skače, red na koji ide još nije upaljen.
+    const n = this.potez
+    const upaljeno =
+      n?.vrsta === 'stoji' ? n.na : n?.vrsta === 'skace' ? Math.min(n.od, n.na) : n?.vrsta === 'pada' ? n.na - 1 : -1
+    this.oboji(this.grupa < 0 ? grupa : this.grupa, this.grupa < 0 ? -1 : upaljeno, visina + 30)
+    this.nacrtaj(sada)
+  }
+
+  private pomeri(grupa: number, tacka: number, sada: number) {
+    const p = this.potez
+    if (p?.vrsta === 'nestaje') {
+      if (sada - p.pocetak < NESTAJANJE) return
+      this.potez = null
+    }
+    if (grupa !== this.grupa) {
+      if (this.potez) {
+        this.potez = { vrsta: 'nestaje', x: this.x, y: this.y, pocetak: sada }
+        this.grupa = -1
+      } else {
+        this.grupa = grupa
+        this.potez = grupa < 0 ? null : { vrsta: 'pada', na: tacka, pocetak: sada }
+      }
       return
     }
-
-    // Željena visina: 50% prozora na vrhu strane, 62% na dnu.
-    const predjeno = Math.min(1, Math.max(0, -top / Math.max(1, this.visinaStrane - vh)))
-    const zeljena = Math.min(poslednja, Math.max(prva, -top < 40 ? prva : -top + vh * (0.5 + 0.12 * predjeno)))
-
-    const istaGrupa = (a: number, b: number) => !!T[a]?.grupa && T[a].grupa === T[b]?.grupa
-    const unutra = T.findIndex((p, i) => p.y <= zeljena && istaGrupa(i, i + 1) && zeljena < T[i + 1].y)
-
-    // Preskočeno više od 1,5 ekrana: premesti se i postepeno se pojavi.
-    if (this.visina === null || Math.abs(zeljena - this.visina) > vh * 1.5) {
-      this.pojavljen = this.visina === null ? 0 : sada
-      this.skok = null
-      this.na = unutra < 0 ? null : unutra
-      this.visina = unutra < 0 ? zeljena : T[unutra].y
-    }
-
-    let x: number
-    let y: number
-    let sirina = 1
-    if (this.skok) {
-      const s = this.skok
-      const a = T[s.od]
-      const b = T[s.do]
-      const t = Math.min(1, (sada - s.pocetak) / s.traje)
-      x = a.x + (b.x - a.x) * t
-      y = a.y + (b.y - a.y) * t - s.visina * 4 * t * (1 - t)
-      if (t >= 1) {
-        this.na = s.do
-        this.visina = b.y
-        this.skok = null
-        this.udari(b, sada)
+    if (!p || grupa < 0) return
+    const T = this.grupe[grupa]
+    if (p.vrsta === 'pada' && sada - p.pocetak >= PAD) {
+      this.potez = { vrsta: 'stoji', na: p.na, pocetak: sada }
+      this.udari(T[p.na])
+    } else if (p.vrsta === 'skace' && sada - p.pocetak >= p.traje) {
+      this.potez = { vrsta: 'stoji', na: p.na, pocetak: sada }
+      this.udari(T[p.na])
+    } else if (p.vrsta === 'stoji' && tacka !== p.na) {
+      const na = p.na + Math.sign(tacka - p.na)
+      const a = T[p.na]
+      const b = T[na]
+      const kasni = Math.abs(tacka - p.na) > 2
+      const dalek = Math.abs(b.x - a.x) > 200
+      this.potez = {
+        vrsta: 'skace',
+        od: p.na,
+        na,
+        pocetak: sada,
+        traje: dalek ? (kasni ? 360 : 680) : kasni ? 170 : 430,
+        visina: (dalek ? 70 : 30) + Math.abs(b.y - a.y) * 0.16,
       }
-    } else if (this.na !== null) {
-      const i = this.na
-      const p = T[i]
-      const proslo = sada - this.sleteo
-      const kasni = Math.abs((unutra < 0 ? (zeljena > p.y ? T.length : 0) : unutra) - i)
-      if (istaGrupa(i, i + 1) && zeljena >= T[i + 1].y) this.skoci(T, i, i + 1, kasni, sada)
-      else if (istaGrupa(i, i - 1) && zeljena < p.y - 4) this.skoci(T, i, i - 1, kasni, sada)
-      else if (Math.abs(zeljena - p.y) > 6 && !(istaGrupa(i, i + 1) && zeljena > p.y)) this.na = null
-      x = p.x
-      y = p.y
+    }
+  }
+
+  private nacrtaj(sada: number) {
+    const p = this.potez
+    if (!p) {
+      if (this.prikazano !== 'nema') this.kliker.style.opacity = '0'
+      this.prikazano = 'nema'
+      return
+    }
+    const T = this.grupe[this.grupa]
+    const proslo = sada - p.pocetak
+    let { x, y } = this
+    let sirina = 1
+    let vidljivost = 1
+    if (p.vrsta === 'nestaje') {
+      vidljivost = Math.max(0, 1 - proslo / NESTAJANJE)
+    } else if (p.vrsta === 'pada') {
+      const t = Math.min(1, proslo / PAD)
+      x = T[p.na].x
+      y = T[p.na].y - VISINA_PADA * (1 - t * t)
+      vidljivost = Math.min(1, t * 2.5)
+    } else if (p.vrsta === 'skace') {
+      const t = Math.min(1, proslo / p.traje)
+      const a = T[p.od]
+      const b = T[p.na]
+      x = a.x + (b.x - a.x) * t
+      y = a.y + (b.y - a.y) * t - p.visina * 4 * t * (1 - t)
+      this.ugao += Math.hypot(x - this.x, y - this.y) * 2.2 * (p.na < p.od ? -1 : 1)
+    } else {
+      x = T[p.na].x
+      y = T[p.na].y
       if (proslo < 700) {
         y -= 15 * Math.exp(-proslo / 170) * Math.abs(Math.sin(proslo / 85))
         sirina = 1 + 0.2 * Math.exp(-proslo / 60)
       }
-    } else {
-      // Kotrlja se, ali ne sme da prođe pored grupe po kojoj skače.
-      const trenutna = this.visina
-      let kapija = -1
-      if (zeljena > trenutna) {
-        kapija = T.findIndex((p, i) => p.grupa && !istaGrupa(i, i - 1) && p.y > trenutna + 0.01 && p.y <= zeljena)
-      } else {
-        for (let i = T.length - 1; i >= 0; i--) {
-          if (T[i].grupa && !istaGrupa(i, i + 1) && T[i].y < trenutna - 0.01 && T[i].y >= zeljena) {
-            kapija = i
-            break
-          }
-        }
-      }
-      const cilj = kapija < 0 ? zeljena : T[kapija].y
-      this.visina = trenutna + (cilj - trenutna) * 0.14
-      if (kapija >= 0 && Math.abs(cilj - this.visina) < 3) {
-        this.na = kapija
-        this.visina = cilj
-        this.udari(T[kapija], sada)
-      }
-      let i = 0
-      while (i < T.length - 2 && T[i + 1].y < this.visina) i++
-      const a = T[i]
-      const b = T[i + 1]
-      const u = Math.min(1, Math.max(0, (this.visina - a.y) / (b.y - a.y)))
-      x = a.x + (b.x - a.x) * u * u * (3 - 2 * u)
-      y = this.visina
     }
-
-    const vidljivost = Math.min(1, (sada - this.pojavljen) / 450)
-    const kljuc = `${x.toFixed(1)}|${y.toFixed(1)}|${sirina.toFixed(3)}|${vidljivost.toFixed(2)}`
+    this.x = x
+    this.y = y
+    const izgled = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sirina.toFixed(3)},${(2 - sirina).toFixed(3)}) rotate(${this.ugao.toFixed(1)}deg)`
+    const kljuc = izgled + vidljivost.toFixed(2)
     if (kljuc === this.prikazano) return
     this.prikazano = kljuc
-
-    const dx = x - (this.prosliX ?? x)
-    const dy = y - (this.prosliY ?? y)
-    this.prosliX = x
-    this.prosliY = y
-    if (this.na === null || this.skok) this.ugao += Math.hypot(dx, dy) * 2.2 * (dy + dx * 0.4 < 0 ? -1 : 1)
-
-    this.oboji(this.skok ? Math.min(T[this.skok.od].y, T[this.skok.do].y) : this.visina, false)
-
-    // Na raskrsnici i na kraju se stapa sa klikerom nacrtanim na slici.
-    let stapanje = 1
-    this.rupe.forEach((h) => {
-      const d = Math.hypot(x - h.x, y - h.y)
-      stapanje = Math.min(stapanje, Math.max(0, Math.min(1, (d - h.r * 0.7) / (h.r * 0.6))))
-    })
-    if (this.krajnji) this.krajnji.style.opacity = Math.max(0, 1 - (poslednja - y) / 120).toFixed(2)
-    this.kliker.style.opacity = (stapanje * vidljivost).toFixed(2)
-    this.kliker.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sirina.toFixed(3)},${(2 - sirina).toFixed(3)}) rotate(${this.ugao.toFixed(1)}deg)`
+    this.kliker.style.opacity = vidljivost.toFixed(2)
+    this.kliker.style.transform = izgled
   }
 }

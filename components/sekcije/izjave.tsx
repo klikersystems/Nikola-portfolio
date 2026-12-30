@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { izjave } from '@/content/pocetna'
 import { podesavanja } from '@/content/podesavanja'
 import { Zvezdica } from '../ikone'
-import { PraznoMesto, Tacka } from '../osnovno'
+import { PraznoMesto } from '../osnovno'
 
 const Zvezdice = ({ opis }: { opis: string }) => (
   <span role="img" aria-label={opis} className="inline-flex gap-1 text-bela">
@@ -27,8 +27,7 @@ export function Izjave() {
   const opisOcene = ocena ? izjave.ocena(ocena.prosek, ocena.broj) : null
 
   return (
-    <section id="izjave" className="sadrzaj pt-10 pb-25 tel:py-15">
-      <Tacka gde="l" />
+    <section id="izjave" className="sadrzaj pt-10 pb-35 tel:pt-15 tel:pb-25">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-x-18 gap-y-5">
         <h2>{izjave.naslov}</h2>
         {opisOcene && (
@@ -64,7 +63,6 @@ export function Izjave() {
           </Prevlacenje>
         </>
       )}
-      <Tacka gde="l" className="mt-10 block" />
     </section>
   )
 }

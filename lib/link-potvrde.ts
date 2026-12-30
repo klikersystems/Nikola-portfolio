@@ -7,7 +7,8 @@ import { z } from 'zod'
 const VAZI_MS = 48 * 60 * 60 * 1000
 const sema = z.object({
   mejl: z.email(),
-  trening: z.boolean(),
+  ime: z.string(),
+  faza: z.string(),
   izvor: z.string(),
   kampanja: z.string().optional(),
   istice: z.number(),

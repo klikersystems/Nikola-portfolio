@@ -1,14 +1,11 @@
 import { gdeSiTi, ponude } from './pocetna'
 
-// Tekstovi za /prijava, /prijava/hvala, /pismo/potvrda i obaveštenje o kolačićima.
+// Tekstovi forme na /partnerstvo, zatim /partnerstvo/hvala, /pismo/potvrda i obaveštenje o kolačićima.
 
-export const PUBLIKA = ['do 5.000', '5.000 do 20.000', '20.000 do 100.000', 'preko 100.000'] as const
+export const PUBLIKA = ['do 10.000', '10.000 do 50.000', '50.000 do 200.000', 'preko 200.000'] as const
 export const MESTA = gdeSiTi.kartice.map((k) => k.naslov)
 
 export const prijava = {
-  naslov: 'Prijavi se za saradnju',
-  opis: 'Napiši mi ko si i gde si sada. Što jasnije napišeš, to ću ti bolje odgovoriti.',
-  nazad: 'Nazad na sajt',
   polja: {
     ime: 'Kako se zoveš',
     mejl: 'Tvoj mejl',
@@ -39,18 +36,18 @@ export const prijava = {
 
 export const hvala = {
   naslov: 'Prijava je stigla.',
-  opis: 'Pogledaću tvoj profil i odgovoriti ti pisano, na mejl koji si ostavio.',
+  opis: 'Pogledaćemo tvoj profil. Ako se uklapamo, javljamo ti se na mejl da zakažemo poziv.',
   rok: (dana: string) => `Odgovor stiže u roku od ${dana}.`,
   spam: 'Ako ga ne vidiš, pogledaj i u neželjenoj pošti.',
   dugme: 'Nazad na početnu',
 }
 
 export const potvrda = {
-  poslato: 'Još jedan klik. Poslao sam ti mejl da potvrdiš adresu.',
   losMejl: 'Ovo ne liči na mejl adresu. Proveri je.',
   radim: 'Samo trenutak...',
   dugme: 'Potvrdi adresu',
-  uspeh: 'Upao si. Vidimo se u utorak.',
+  uspeh: 'Upao si. Plan ti stiže na mejl.',
+  uspehOpis: 'A pismo stiže utorkom.',
   istekao: 'Ovaj link više ne važi.',
   istekaoOpis: 'Link za potvrdu važi 48 sati. Upiši mejl ponovo i poslaću ti novi.',
   ponovo: 'Upiši mejl ponovo',

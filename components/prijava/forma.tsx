@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { posaljiPrijavu, type StanjePrijave } from '@/app/prijava/actions'
+import { posaljiPrijavu, type StanjePrijave } from '@/app/(main)/partnerstvo/actions'
 import { hvala, MESTA, prijava, PUBLIKA } from '@/content/prijava'
 import { izmeri } from '@/lib/merenje'
 import { poreklo } from '@/lib/poreklo'
@@ -33,7 +33,7 @@ export function FormaPrijave() {
   useEffect(() => {
     if (stanje.ishod === 'poslato') {
       izmeri('prijava_poslata', poslato.current)
-      router.push('/prijava/hvala')
+      router.push('/partnerstvo/hvala')
     } else if (stanje.ishod === 'slanje') {
       izmeri('prijava_greska', { polje: 'slanje' })
     }
@@ -104,7 +104,7 @@ export function FormaPrijave() {
         {stanje.ishod === 'slanje' && !salje && !lokalno && <GreskaSlanja className="mt-5" />}
         <p className="mt-5 max-w-[36em] text-16 text-siva-a8">
           {prijava.napomena}{' '}
-          <Link href="/politika-privatnosti" className="border-b border-siva-8a">
+          <Link href="/privatnost" className="border-b border-siva-8a">
             {prijava.privatnost}
           </Link>
         </p>

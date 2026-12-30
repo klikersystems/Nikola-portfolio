@@ -38,7 +38,7 @@ export function Kolacici({ prikazi }: { prikazi: boolean }) {
     >
       <p>
         {kolacici.tekst}{' '}
-        <Link href="/politika-privatnosti" className="border-b border-siva-8a">
+        <Link href="/privatnost" className="border-b border-siva-8a">
           {futer.politika}
         </Link>
       </p>

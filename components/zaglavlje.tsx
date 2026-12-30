@@ -1,15 +1,24 @@
 import Link from 'next/link'
-import { opste } from '@/content/pocetna'
+import { meni, opste } from '@/content/pocetna'
+import { Meni, MeniDugme } from './navigacija'
 
-/** Zaglavlje sporednih strana: samo ime i link nazad, bez menija koji odvlači. */
-export function Zaglavlje({ nazad }: { nazad: string }) {
+/** Zaglavlje strana glavnog sajta: ime i mali meni. */
+export function Zaglavlje() {
   return (
     <header className="bg-crna text-bela">
-      <div className="sadrzaj flex flex-wrap justify-between gap-x-10 gap-y-1 py-6 leading-11">
+      <Meni />
+      <div className="sadrzaj flex justify-between gap-x-10 py-6 leading-11 tel:py-3.5">
         <Link href="/" className="font-serif text-23">
           {opste.ime}
         </Link>
-        <Link href="/">{nazad}</Link>
+        <MeniDugme />
+        <nav aria-label="Glavna navigacija" className="flex gap-x-7 tel:hidden">
+          {meni.map((l) => (
+            <Link key={l.href} href={l.href}>
+              {l.naziv}
+            </Link>
+          ))}
+        </nav>
       </div>
     </header>
   )

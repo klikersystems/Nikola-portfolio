@@ -1,10 +1,10 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import Image from 'next/image'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { gdeSiTi } from '@/content/pocetna'
+import { Gravura } from '../gravura/gravura'
 import { izmeri } from '@/lib/merenje'
 import { bezKretanja, doElementa } from '@/lib/kretanje'
 import { jeZakljucano, promeniPut, skiniSaStrane, strana, upisiNaStranu, type Kartica } from '@/lib/put'
@@ -20,7 +20,7 @@ const usePreCrtanja = typeof window === 'undefined' ? useEffect : useLayoutEffec
 
 export function Kartice() {
   const izbor = usePut()
-  const { kartica, preko20, otvoreno } = izbor
+  const { kartica, preko50, otvoreno } = izbor
   const smer = strana(izbor)
   const preporuka = useRef<HTMLDivElement>(null)
   const { contextSafe } = useGSAP()
@@ -42,17 +42,17 @@ export function Kartice() {
 
   const izaberi = (k: Kartica) => {
     izmeri('kartica_izabrana', { kartica: k })
-    if (k === 2) {
-      promeniPut({ kartica: 2, preko20: null })
+    if (k > 1) {
+      promeniPut({ kartica: k, preko50: null })
       doPreporuke('center')
     } else {
-      otvori({ kartica: k, preko20: null }, k === 1 ? 'a' : 'b')
+      otvori({ kartica: k, preko50: null }, 'a')
       doPreporuke('start')
     }
   }
   const odgovori = (vise: boolean) => {
-    izmeri('velicina_publike', { publika: vise ? 'preko 20.000' : 'do 20.000' })
-    otvori({ preko20: vise }, vise ? 'b' : 'a')
+    izmeri('velicina_publike', { publika: vise ? 'preko 50.000' : 'do 50.000' })
+    otvori({ preko50: vise }, vise ? 'b' : 'a')
     doPreporuke('start')
   }
   const preskoci = () => {
@@ -129,13 +129,9 @@ export function Kartice() {
       ? otvoreno
         ? tekst.otkljucano
         : tekst.zakljucano
-      : kartica === 2
-        ? preko20 === null
-          ? tekst.josPitanje
-          : preko20
-            ? tekst.kartica2preko20
-            : tekst.kartica2do20
-        : tekst[`kartica${kartica}`]
+      : smer === 'n'
+        ? tekst.josPitanje
+        : tekst[`kartica${kartica}`][smer]
 
   return (
     <>
@@ -157,12 +153,11 @@ export function Kartice() {
               onClick={() => izaberi(broj)}
               className={`group flex flex-col overflow-hidden border bg-crna text-left transition-[opacity,border-color] duration-[.4s,.3s] hover:border-bela tel:grid tel:grid-cols-[112px_minmax(0,1fr)] tel:items-center tel:gap-x-4 tel:pr-4 ${izabrana ? 'border-bela' : 'border-siva-4a'} ${kartica && !izabrana ? 'opacity-55' : ''}`}
             >
-              <Image
-                src={k.slika.src}
-                alt={k.slika.alt}
-                quality={85}
+              <Gravura
+                slika={k.slika}
+                recept={k.recept}
                 sizes="(max-width: 760px) 240px, (max-width: 1040px) 45vw, 320px"
-                className="aspect-4/3 w-full object-cover transition-transform duration-800 ease-meko group-hover:scale-104 tel:row-span-4 tel:aspect-auto tel:h-full tel:min-h-39.5"
+                className="relative aspect-4/3 w-full transition-transform duration-800 ease-meko group-hover:scale-104 tel:row-span-4 tel:aspect-auto tel:h-full tel:min-h-39.5"
               />
               <span className="block px-5.5 pt-5 font-serif text-27 leading-[1.18] tracking-[-.01em] text-balance tel:px-0 tel:pt-4 tel:text-23">
                 {k.naslov}
@@ -182,18 +177,18 @@ export function Kartice() {
       </div>
 
       <div ref={preporuka} className="preporuka min-h-57.5 pt-10 tel:min-h-0">
-        {kartica === 2 && (
+        {kartica !== null && kartica > 1 && (
           <div role="group" aria-label={gdeSiTi.pitanje} className="mb-7 flex flex-wrap items-center gap-x-4.5 gap-y-3">
             <span className="text-siva-c8 tel:basis-full">{gdeSiTi.pitanje}</span>
             {[false, true].map((vise) => (
               <button
                 key={String(vise)}
                 type="button"
-                aria-pressed={preko20 === vise}
+                aria-pressed={preko50 === vise}
                 onClick={() => odgovori(vise)}
-                className={`min-h-13 border px-5 tel:flex-1 tel:px-2 ${preko20 === vise ? 'border-bela bg-bela text-crna' : 'border-siva-7a bg-crna'}`}
+                className={`min-h-13 border px-5 tel:flex-1 tel:px-2 ${preko50 === vise ? 'border-bela bg-bela text-crna' : 'border-siva-7a bg-crna'}`}
               >
-                {vise ? gdeSiTi.preko20 : gdeSiTi.do20}
+                {vise ? gdeSiTi.preko50 : gdeSiTi.do50}
               </button>
             ))}
           </div>
@@ -219,7 +214,7 @@ export function Kartice() {
           )}
         </div>
         {smer !== 'n' && (
-          <Dugme mesto="preporuka" href={smer === 'b' ? '#prijava' : '#sam'} className="mt-5.5 hidden! tel:w-full ispod:inline-flex!">
+          <Dugme mesto="preporuka" href={smer === 'b' ? '#zajedno' : '#sam'} className="mt-5.5 hidden! tel:w-full ispod:inline-flex!">
             {gdeSiTi.mojPut}
           </Dugme>
         )}

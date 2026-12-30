@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { meni, meniPismo, opste } from '@/content/pocetna'
+import { meni, opste } from '@/content/pocetna'
 import { IkonaMeni, IkonaZatvori } from './ikone'
 import { Dugme } from './osnovno'
 
@@ -39,14 +39,14 @@ export function Meni() {
         </button>
       </div>
       <nav aria-label="Meni" className="mt-9 flex flex-col border-b border-siva-33 font-serif text-[35px] leading-[1.2]">
-        {[...meni, meniPismo].map((l) => (
+        {meni.map((l) => (
           <a key={l.href} href={l.href} onClick={zatvori} className="border-t border-siva-33 py-3.25">
             {l.naziv}
           </a>
         ))}
       </nav>
-      <Dugme mesto="meni" href="#prijava" onClick={zatvori} className="mt-8 w-full">
-        {opste.prijaviSeZaSaradnju}
+      <Dugme mesto="meni" href={opste.putPlan.href} onClick={zatvori} className="mt-8 w-full">
+        {opste.putPlan.tekst}
       </Dugme>
     </dialog>
   )
@@ -77,13 +77,13 @@ export function Traka() {
           {opste.ime}
         </a>
         <nav aria-label="Brza navigacija" className="flex items-center gap-7 whitespace-nowrap tel:gap-3.5">
-          {meni.slice(0, 3).map((l) => (
+          {meni.map((l) => (
             <a key={l.href} href={l.href} className="tel:hidden">
               {l.naziv}
             </a>
           ))}
-          <Dugme mesto="traka" href="#prijava" className="min-h-11.5! px-5! text-17!">
-            {opste.prijaviSe}
+          <Dugme mesto="traka" href={opste.putPlan.href} className="min-h-11.5! px-5! text-17!">
+            30-dnevni plan
           </Dugme>
           <MeniDugme />
         </nav>

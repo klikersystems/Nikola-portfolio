@@ -29,10 +29,10 @@ export function PotvrdaAdrese({ zeton }: { zeton: string }) {
   }, [zeton])
 
   const pocetna = { href: '/', tekst: potvrda.nazad }
-  if (ishod === 'uspeh') return <PorukaStrane naslov={potvrda.uspeh} dugme={pocetna} />
+  if (ishod === 'uspeh') return <PorukaStrane naslov={potvrda.uspeh} dugme={pocetna}>{potvrda.uspehOpis}</PorukaStrane>
   if (ishod === 'istekao') {
     return (
-      <PorukaStrane naslov={potvrda.istekao} dugme={{ href: '/#pismo', tekst: potvrda.ponovo }}>
+      <PorukaStrane naslov={potvrda.istekao} dugme={{ href: '/newsletter', tekst: potvrda.ponovo }}>
         {potvrda.istekaoOpis}
       </PorukaStrane>
     )

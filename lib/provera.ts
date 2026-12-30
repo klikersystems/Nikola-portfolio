@@ -34,6 +34,8 @@ export const semaPorekla = z.object({
   prvaStrana: red(120).optional().catch(undefined),
 })
 
+export const semaImena = red(120).pipe(z.string().min(2))
+export const semaFaze = z.enum(MESTA)
 export const semaMejla = z.string().trim().max(200).pipe(z.email())
 
 export function proveriPrijavu(podaci: FormData) {

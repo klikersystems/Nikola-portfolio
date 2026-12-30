@@ -8,7 +8,7 @@ type Dogadjaji = {
   video_napredak: { procenat: 25 | 50 | 75 | 100 }
   kartice_vidjene: undefined
   kartica_izabrana: { kartica: number }
-  velicina_publike: { publika: 'do 20.000' | 'preko 20.000' }
+  velicina_publike: { publika: 'do 50.000' | 'preko 50.000' }
   izbor_preskocen: undefined
   put_otvoren: { put: 'a' | 'b' | 'oba' | 'link' }
   ponuda_vidjena: { ponuda: 'sam' | 'zajedno' }

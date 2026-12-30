@@ -1,11 +1,10 @@
 import { brojke } from '@/content/pocetna'
 import { podesavanja } from '@/content/podesavanja'
-import { Oznaka, PraznoMesto, Tacka } from '../osnovno'
+import { Oznaka, PraznoMesto } from '../osnovno'
 
 export function Brojke() {
   return (
     <section aria-label="Rezultati ukratko" className="sadrzaj">
-      <Tacka gde="l" className="block" />
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-14 gap-y-8 border-t border-siva-4a pt-10 pb-7 tel:gap-5.5 tel:pt-7.5 tel:pb-5 tab:grid-cols-3 tab:gap-x-5.5 tab:gap-y-7">
         {brojke.stavke.map((s) => (
           <a key={s.broj} href="#rezultati">

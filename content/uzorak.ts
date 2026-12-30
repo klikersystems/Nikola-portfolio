@@ -3,7 +3,7 @@ import type { Podesavanja } from './podesavanja'
 // Primeri iz reference, da bi snimci mogli da se porede. Nikad ne idu na pravi sajt:
 // uključuju se samo sa NEXT_PUBLIC_UZORAK=1, a next.config.ts takvu objavu prekida.
 export const uzorakPodesavanja: Partial<Podesavanja> = {
-  redovnaCena: '467 $',
+  redovnaCena: '467 €',
   rok: '2027-01-31T20:00:00+01:00',
   slobodnaMesta: 2,
   povracajNovca: true,

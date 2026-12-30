@@ -29,7 +29,7 @@ function objekat(v: FormDataEntryValue | null): Record<string, unknown> {
 function izborRecima(o: Record<string, unknown>) {
   const kartica = gdeSiTi.kartice[Number(o.kartica) - 1]
   if (!kartica) return 'nije izabrao karticu'
-  const publika = o.preko20 === true ? `, ${gdeSiTi.preko20}` : o.preko20 === false ? `, ${gdeSiTi.do20}` : ''
+  const publika = o.preko50 === true ? `, ${gdeSiTi.preko50}` : o.preko50 === false ? `, ${gdeSiTi.do50}` : ''
   return kartica.naslov + publika
 }
 

@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import { komeNeMogu } from '@/content/pocetna'
+import { Gravura } from '../gravura/gravura'
 
 export function KomeNeMogu() {
   return (
@@ -14,12 +14,11 @@ export function KomeNeMogu() {
           ))}
         </ul>
       </div>
-      <Image
-        src={komeNeMogu.slika.src}
-        alt={komeNeMogu.slika.alt}
-        quality={85}
+      <Gravura
+        slika={komeNeMogu.slika}
+        recept="vrata"
         sizes="(max-width: 640px) 90vw, 560px"
-        className="aspect-4/5 w-full max-w-140 min-w-0 flex-[1_1_400px] object-cover tab:mx-auto"
+        className="relative aspect-4/5 w-full max-w-140 min-w-0 flex-[1_1_400px] tab:mx-auto"
       />
     </section>
   )

@@ -27,6 +27,8 @@
   --color-prazno: #161616;
   --color-ekran: #0c0c0c;
 
+  --kvacica: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E");
+
   --font-serif: var(--pismo-serif), Georgia, serif;
   --font-sans: var(--pismo-sans), 'Helvetica Neue', sans-serif;
 
@@ -216,6 +218,52 @@
     color: var(--color-siva-55);
   }
 
+  /* Kartice sa ponudama. Bela je preporučena, a dok se ne izabere, to je „Radimo zajedno“. */
+  .ponuda {
+    --podloga: var(--color-crna);
+    --slova: var(--color-bela);
+    --tise: var(--color-siva-b4);
+    --linija: var(--color-siva-4a);
+    background: var(--podloga);
+    color: var(--slova);
+    border-color: var(--linija);
+    transition:
+      background-color 0.5s,
+      color 0.5s,
+      border-color 0.5s;
+  }
+  html[data-put='a'] .ponuda[data-put='a'],
+  html:not([data-put='a']) .ponuda[data-put='b'] {
+    --podloga: var(--color-bela);
+    --slova: var(--color-crna);
+    --tise: var(--color-siva-4a);
+    --linija: var(--color-siva-c4);
+  }
+  .ponuda-tise {
+    color: var(--tise);
+  }
+  .ponuda-linija {
+    border-color: var(--linija);
+  }
+  .ponuda-znak {
+    display: none;
+  }
+  html[data-put='a'] .ponuda[data-put='a'] .ponuda-znak,
+  html[data-put='b'] .ponuda[data-put='b'] .ponuda-znak {
+    display: block;
+  }
+  .ponuda .dugme {
+    border-color: var(--slova);
+    background: var(--slova);
+    color: var(--podloga);
+  }
+  @media (hover: hover) {
+    .ponuda .dugme:hover {
+      background: var(--podloga);
+      color: var(--slova);
+    }
+  }
+
   /* Gornja traka. */
   .traka {
     transform: translateY(-110%);
@@ -251,6 +299,36 @@
     background: url('../slike/kliker.webp') center/cover;
     box-shadow: 0 0 70px 8px rgba(255, 255, 255, 0.4);
     filter: brightness(1.6);
+  }
+
+  /* Gravura koja se pomera: slika popunjava okvir kao object-cover, a platno iznad nje
+     prati isti isečak, pa se crtež i pokret poklapaju. */
+  .gravura {
+    --px: 0.5;
+    --py: 0.5;
+  }
+  .gravura-slika {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: calc(var(--px) * 100%) calc(var(--py) * 100%);
+  }
+  .gravura-okvir {
+    position: absolute;
+    inset: 0;
+    display: block;
+    container-type: size;
+    pointer-events: none;
+  }
+  .gravura-platno {
+    --w: max(100cqw, 100cqh * var(--odnos));
+    position: absolute;
+    left: calc((100cqw - var(--w)) * var(--px));
+    top: calc((100cqh - var(--w) / var(--odnos)) * var(--py));
+    width: var(--w);
+    height: calc(var(--w) / var(--odnos));
   }
 
   .pitanje summary {

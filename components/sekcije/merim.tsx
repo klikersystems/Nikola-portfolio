@@ -1,6 +1,7 @@
-import Image from 'next/image'
 import { merim } from '@/content/pocetna'
-import { KrugZaSkok, Tacka } from '../osnovno'
+import { Gravura } from '../gravura/gravura'
+import { podesavanja } from '@/content/podesavanja'
+import { Dugme, KrugZaSkok, PraznoMesto } from '../osnovno'
 
 /** Sto tačaka u četiri reda, prvih n je upaljeno. */
 function tackice(n: number) {
@@ -18,16 +19,13 @@ export function Merim() {
   return (
     <section id="merim" className="relative">
       <div className="sadrzaj pt-30 pb-5 tel:pt-16">
-        <Tacka gde="r" />
         <h2 className="max-w-[12em]">{merim.naslov}</h2>
         <p className="mt-6 max-w-[34em] text-20 text-siva-c8">{merim.opis}</p>
       </div>
-      <Image
-        src={merim.slika.src}
-        alt={merim.slika.alt}
-        quality={85}
+      <Gravura
+        slika={merim.slika}
         sizes="(max-width: 760px) 120vw, (max-width: 1680px) 100vw, 1680px"
-        className="mx-auto aspect-2200/943 w-full max-w-420 tel:aspect-2/1 tel:object-cover"
+        className="relative mx-auto aspect-2200/943 w-full max-w-420 tel:aspect-2/1"
       />
       <div className="sadrzaj pt-6 pb-10">
         {merim.kapije.map((k) => {
@@ -64,6 +62,26 @@ export function Merim() {
           )
         })}
         <p className="border-t border-siva-4a pt-5.5 text-16 text-siva-a8">{merim.napomena}</p>
+      </div>
+      <div className="sadrzaj pt-17.5 pb-10 tel:pt-12">
+        <div className="flex flex-wrap items-end justify-between gap-x-18 gap-y-7">
+          <div className="min-w-0 flex-[1_1_520px]">
+            <h3 className="text-podnaslov leading-[1.15] tracking-h3">{merim.klikerOs.naslov}</h3>
+            <p className="mt-4.5 max-w-[34em] text-20 text-siva-c8">{merim.klikerOs.opis}</p>
+          </div>
+          <Dugme mesto="klikeros" href="/partnerstvo" boja="crno" className="tel:w-full">
+            {merim.klikerOs.dugme}
+          </Dugme>
+        </div>
+        {podesavanja.klikerOs.length > 0 && (
+          <div className="mt-11 grid grid-cols-3 gap-5 tel:grid-cols-1">
+            {podesavanja.klikerOs.map((s) => (
+              <PraznoMesto key={s} className="aspect-16/10 text-16">
+                {s}
+              </PraznoMesto>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

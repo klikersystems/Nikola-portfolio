@@ -45,45 +45,39 @@ export async function posaljiMejl({ za, naslov, sadrzaj, odgovorNa, jednom }: Me
   }
 }
 
-type Kontakt = { mejl: string; trening: boolean; izvor: string; kampanja?: string }
+type Kontakt = { mejl: string; ime: string; faza: string; izvor: string; kampanja?: string }
 
-/** Dodaje potvrđenu adresu u segment „Pismo utorkom“, a po potrebi i „Čeka trening“. */
-export async function dodajKontakt({ mejl, trening, izvor, kampanja }: Kontakt): Promise<boolean> {
+/** Dodaje potvrđenu adresu u segment „Pismo utorkom“, sa imenom i fazom kreatora. */
+export async function dodajKontakt({ mejl, ime, faza, izvor, kampanja }: Kontakt): Promise<boolean> {
   if (probno) {
-    console.info('[pošta] Probno, kontakt bi bio dodat:', trening ? 'pismo i trening' : 'pismo')
+    console.info('[pošta] Probno, kontakt bi bio dodat, faza:', faza)
     return true
   }
-  const segmenti = [process.env.RESEND_SEGMENT_PISMO, trening ? process.env.RESEND_SEGMENT_TRENING : null]
-    .filter((s) => s !== null)
-    .map((s) => s ?? '')
-  if (!resend || segmenti.some((s) => !s)) {
+  const segmentId = process.env.RESEND_SEGMENT_PISMO
+  if (!resend || !segmentId) {
     console.error('[pošta] Nedostaje RESEND_API_KEY ili ID segmenta.')
     return false
   }
   try {
-    const properties = { izvor, kampanja: kampanja ?? '' }
+    const properties = { faza, izvor, kampanja: kampanja ?? '' }
     const novi = await resend.contacts.create({
       email: mejl,
+      firstName: ime,
       unsubscribed: false,
       properties,
-      segments: segmenti.map((id) => ({ id })),
+      segments: [{ id: segmentId }],
     })
     if (!novi.error) return true
 
     // Adresa verovatno već postoji: ponovo je prijavi i dodaj u segmente.
-    const stari = await resend.contacts.update({ email: mejl, unsubscribed: false })
+    const stari = await resend.contacts.update({ email: mejl, firstName: ime, unsubscribed: false, properties: { faza } })
     if (stari.error) {
       console.error('[pošta] Kontakt nije dodat:', novi.error.name, novi.error.message)
       return false
     }
-    for (const segmentId of segmenti) {
-      const { error } = await resend.contacts.segments.add({ email: mejl, segmentId })
-      if (error) {
-        console.error('[pošta] Segment nije dodat:', error.name, error.message)
-        return false
-      }
-    }
-    return true
+    const { error } = await resend.contacts.segments.add({ email: mejl, segmentId })
+    if (error) console.error('[pošta] Segment nije dodat:', error.name, error.message)
+    return !error
   } catch (e) {
     console.error('[pošta] Kontakt nije dodat:', e instanceof Error ? e.message : 'nepoznata greška')
     return false

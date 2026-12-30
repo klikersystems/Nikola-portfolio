@@ -1,23 +1,20 @@
 import Image from 'next/image'
 import klikerSlika from '@/slike/kliker.webp'
 import { kraj, opste } from '@/content/pocetna'
-import { Dugmad, Dugme, Tacka } from '../osnovno'
+import { Gravura } from '../gravura/gravura'
+import { Dugmad, Dugme } from '../osnovno'
 
 export function Kraj() {
   return (
     <section className="relative">
       <div className="relative">
-        <Tacka gde="r" className="absolute top-0" />
-        <Image
-          src={kraj.slika.src}
-          alt={kraj.slika.alt}
-          quality={85}
+        <Gravura
+          slika={kraj.slika}
+          recept="dvojaVrata"
           sizes="(max-width: 760px) 180vw, 100vw"
-          className="aspect-2200/943 w-full tel:aspect-4/3 tel:object-cover"
+          className="relative aspect-2200/943 w-full tel:aspect-4/3"
         />
-        <span data-pt="self" data-hole="0.027" className="absolute top-[77.5%] left-1/2" />
         <Image
-          data-kraj
           src={klikerSlika}
           alt=""
           sizes="10vw"
@@ -27,10 +24,12 @@ export function Kraj() {
       <div className="sadrzaj pt-11 pb-22.5 text-center">
         <h2>{kraj.naslov}</h2>
         <Dugmad className="mt-9 justify-center">
-          <Dugme mesto="kraj" href="#sam" boja="crno">
-            {opste.krecemSam}
+          <Dugme mesto="kraj" href={opste.putPlan.href}>
+            {opste.putPlan.tekst}
           </Dugme>
-          <Dugme mesto="kraj" href="#prijava">{opste.prijaviSeZaSaradnju}</Dugme>
+          <Dugme mesto="kraj" href={opste.putPartnerstvo.href} boja="crno">
+            {opste.putPartnerstvo.tekst}
+          </Dugme>
         </Dugmad>
       </div>
     </section>

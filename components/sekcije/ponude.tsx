@@ -1,116 +1,127 @@
 import type { ReactNode } from 'react'
-import Image from 'next/image'
-import klikerSlika from '@/slike/kliker.webp'
 import { opste, ponude } from '@/content/pocetna'
 import { podesavanja } from '@/content/podesavanja'
+import { IkonaKvacica } from '../ikone'
 import { Dugme, Oznaka, PraznoMesto } from '../osnovno'
-import { Cena } from './cena'
 
-/** Leva šina po kojoj kliker silazi niz izabranu ponudu. */
-const Sina = ({ strana }: { strana: 'a' | 'b' }) => (
-  <div className="flex w-6.5 flex-none flex-col justify-between tel:hidden">
-    <span className="krug mt-3" data-pt="self" data-side={strana} />
-    <span className="krug" data-pt="self" data-side={strana} />
-  </div>
-)
+type Props = {
+  id: string
+  /** Put kome kartica pripada. Preporučena kartica je bela, vidi .ponuda u globals.css. */
+  put: 'a' | 'b'
+  naslov: string
+  opis: ReactNode
+  cena: ReactNode
+  ispodCene: ReactNode
+  dugmad: ReactNode
+  dobijas: string
+  stavke: string[]
+  napomena?: string
+}
 
-function Ponuda(p: { id: string; strana: 'a' | 'b'; naslov: string; opis: ReactNode; stavke: string[][]; className: string; children: ReactNode }) {
+/** Kartica ponude. Redovi obe kartice stoje u istoj visini, jer dele redove mreže. */
+function Ponuda(p: Props) {
   return (
     <article
       id={p.id}
-      className={`flex min-w-0 flex-[1_1_420px] scroll-mt-24 gap-6.5 transition-opacity duration-500 ${p.className}`}
+      data-put={p.put}
+      className="ponuda row-span-5 ispod:put-b:data-[put=b]:-order-1 grid min-w-0 scroll-mt-24 grid-rows-subgrid gap-y-0 border p-10 tel:px-6 tel:py-8 tab:p-8"
     >
-      <Sina strana={p.strana} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <h3 className="text-ponuda leading-[1.1] tracking-h3">{p.naslov}</h3>
-        <p className="mt-4.5 text-20">{p.opis}</p>
-        <dl className="mt-6">
-          {p.stavke.map(([sta, opis]) => (
-            <div key={sta} className="border-t border-siva-33 py-3">
-              <dt className="text-16 text-siva-a8">{sta}</dt>
-              <dd className="mt-0.5">{opis}</dd>
-            </div>
+      <div>
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-ponuda leading-[1.1] tracking-h3">{p.naslov}</h3>
+          <span className="ponuda-znak mt-2 flex-none border border-current px-3 py-1 text-16">{ponude.preporuka}</span>
+        </div>
+        <p className="mt-4 text-20">{p.opis}</p>
+      </div>
+      <div className="flex flex-col justify-end pt-8">{p.cena}</div>
+      <p className="ponuda-tise pt-3 text-16">{p.ispodCene}</p>
+      <div className="flex flex-col gap-3 pt-7">{p.dugmad}</div>
+      <div className="ponuda-linija mt-8 border-t pt-6.5">
+        <h4 className="ponuda-tise text-16">{p.dobijas}</h4>
+        <ul className="mt-3.5 flex flex-col gap-3">
+          {p.stavke.map((s) => (
+            <li key={s} className="flex gap-3.5">
+              <IkonaKvacica />
+              <span>{s}</span>
+            </li>
           ))}
-        </dl>
-        {p.children}
+        </ul>
+        {p.napomena && <p className="ponuda-tise mt-6 text-16">{p.napomena}</p>}
       </div>
     </article>
   )
 }
 
-export function PonudaSam() {
+const Cena = ({ children }: { children: string }) => (
+  <span className="font-serif text-podnaslov leading-[1.15] tracking-h3">{children}</span>
+)
+
+function PonudaSam() {
   const t = ponude.sam
   return (
     <Ponuda
       id="sam"
-      strana="a"
+      put="a"
       naslov={t.naslov}
-      opis={
-        <>
-          {t.opis[0]}
-          <strong className="border-b border-bela font-normal">{t.opis[1]}</strong>
-          {t.opis[2]}
-        </>
+      opis={t.opis}
+      cena={<Cena>{t.cena}</Cena>}
+      ispodCene={t.ispodCene}
+      dugmad={
+        <Dugme mesto="ponuda" href={opste.putPlan.href}>
+          {opste.putPlan.tekst}
+        </Dugme>
       }
+      dobijas={t.dobijas}
       stavke={t.stavke}
-      className="put-b:opacity-60"
-    >
-      <div className="mt-auto pt-7">
-        <Cena
-          cena={podesavanja.cena}
-          redovnaCena={podesavanja.redovnaCena}
-          rok={podesavanja.rok}
-          povracajNovca={podesavanja.povracajNovca}
-        />
-        {podesavanja.bedzevi.length > 0 && (
-          <div className="mt-5.5 grid grid-cols-3 gap-2.5">
-            {podesavanja.bedzevi.map((b) => (
-              <PraznoMesto key={b} className="h-14 text-15">
-                {b}
-              </PraznoMesto>
-            ))}
-          </div>
-        )}
-      </div>
-    </Ponuda>
+    />
   )
 }
 
-export function PonudaZajedno() {
+function PonudaZajedno() {
   const t = ponude.zajedno
   const slobodno = podesavanja.slobodnaMesta
   return (
     <Ponuda
-      id="prijava"
-      strana="b"
+      id="zajedno"
+      put="b"
       naslov={t.naslov}
       opis={t.opis}
-      stavke={t.stavke}
-      className="put-a:opacity-60 ispod:put-b:-order-1"
-    >
-      <div className="pt-7">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-siva-33 pt-4.5 pb-6.5">
-          <span aria-hidden="true" className="flex gap-2.5">
-            {[0, 1, 2, 3].map((k) => (
-              <Image
-                key={k}
-                src={klikerSlika}
-                alt=""
-                sizes="34px"
-                className={`size-8.5 brightness-180 ${slobodno === null || k < slobodno ? '' : 'opacity-22'}`}
-              />
-            ))}
-          </span>
-          <span>
-            {slobodno === null ? t.mestaBezBroja : t.mesta(slobodno)}
-            <Oznaka tekst="podesi broj" className="text-siva-a8" />
-          </span>
-        </div>
-        <Dugme mesto="ponuda" href="/prijava" className="tel:w-full">
-          {opste.prijaviSeZaSaradnju}
+      cena={<Cena>{t.cena}</Cena>}
+      ispodCene={
+        <>
+          {slobodno === null ? t.mestaBezBroja : t.mesta(slobodno)}
+          <Oznaka tekst="podesi broj" className="" />
+        </>
+      }
+      dugmad={
+        <Dugme mesto="ponuda" href={opste.putPartnerstvo.href}>
+          {opste.putPartnerstvo.tekst}
         </Dugme>
+      }
+      dobijas={t.dobijas}
+      stavke={t.stavke}
+      napomena={t.napomena}
+    />
+  )
+}
+
+/** Dve kartice jedna pored druge, a na užem ekranu jedna ispod druge. */
+export function Ponude() {
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-x-7 ispod:grid-cols-1 ispod:gap-y-6">
+        <PonudaSam />
+        <PonudaZajedno />
       </div>
-      <p className="mt-3.5 text-16 text-siva-a8">{t.napomena}</p>
-    </Ponuda>
+      {podesavanja.bedzevi.length > 0 && (
+        <div className="mx-auto mt-7 grid max-w-130 grid-cols-3 gap-2.5">
+          {podesavanja.bedzevi.map((b) => (
+            <PraznoMesto key={b} className="h-14 text-15">
+              {b}
+            </PraznoMesto>
+          ))}
+        </div>
+      )}
+    </>
   )
 }

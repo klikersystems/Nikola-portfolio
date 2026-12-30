@@ -21,12 +21,7 @@ export function Dugmad({ className = '', children }: { className?: string; child
 
 /** Krug po kom kliker skače i koji pali. */
 export const KrugZaSkok = ({ grupa, className }: { grupa: string; className: string }) => (
-  <span className={`krug krug-pun ${className}`} data-pt="self" data-g={grupa} />
-)
-
-/** Tačka kroz koju kliker prolazi: leva ili desna margina. */
-export const Tacka = ({ gde, className = '' }: { gde: 'l' | 'r'; className?: string }) => (
-  <span data-pt={gde} aria-hidden="true" className={className} />
+  <span className={`krug krug-pun ${className}`} data-g={grupa} />
 )
 
 /** Prazno mesto iz reference. Postoji samo u režimu „uzorak“. */
